@@ -1,0 +1,860 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mengejar Piala yang Lepas · GEMASTIK · Scientific Guidance HMTB ITS 2026</title>
+<style>
+/* ============ FONT (lokal, jalan offline) ============ */
+@font-face{font-family:'Archivo';src:url(assets/fonts/Archivo.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:'Source Sans 3';src:url(assets/fonts/SourceSans3.woff2) format('woff2');font-weight:200 900;font-display:swap}
+
+/* ============ TOKEN ============ */
+:root{
+  --blue:#013880; --blue-2:#2B5DAA; --blue-soft:#DDE4EF;
+  --gold:#C99A2E; --gold-soft:#F2E6C6;
+  --ui:#B4472E; --ui-soft:#F1DED7;           /* khusus "era UI" */
+  --paper:#F3EEE4; --paper-2:#E6DECE; --ink:#16181D; --muted:#6B6457;
+  --silver:#A3A8AE; --bronze:#A86B3C; --grey:#B9B1A2;
+  --display:'Archivo','Arial Narrow','Roboto Condensed','Helvetica Neue',Arial,sans-serif;
+  --text:'Source Sans 3','Helvetica Neue',Arial,sans-serif;
+  /* hanya 4 ukuran huruf */
+  --f1:150px; --f2:72px; --f3:38px; --f4:25px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#0B0C0F;overflow:hidden}
+body{font-family:var(--text);-webkit-font-smoothing:antialiased}
+#viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{position:relative;width:1920px;height:1080px;flex:none;background:var(--paper);overflow:hidden;color:var(--ink);font-size:var(--f3);line-height:1.28}
+
+/* ============ SLIDE DASAR ============ */
+.slide{position:absolute;inset:0;padding:104px 128px 140px;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s linear .45s}
+.slide.active{opacity:1;visibility:visible;transition:opacity .45s ease}
+.slide.dark{background:var(--blue);color:#F6F2EA}
+.slide.black{background:#0E1014;color:#F6F2EA}
+.k{font-family:var(--display);font-size:var(--f4);font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.dark .k,.black .k,.over .k{color:var(--gold)}
+.t{font-family:var(--display);font-size:var(--f2);font-weight:800;font-stretch:86%;line-height:1.02;letter-spacing:-.005em;margin-top:16px;max-width:1560px;text-wrap:balance}
+.big{font-family:var(--display);font-size:var(--f1);font-weight:900;font-stretch:84%;line-height:.92;letter-spacing:-.02em;font-variant-numeric:tabular-nums lining-nums}
+.mid{font-family:var(--display);font-size:var(--f2);font-weight:800;font-stretch:86%;line-height:1;font-variant-numeric:tabular-nums}
+.p{font-size:var(--f3);line-height:1.3}
+.s{font-size:var(--f4);line-height:1.32}
+.muted{color:var(--muted)} .dark .muted,.black .muted,.over .muted{color:rgba(246,242,234,.72)}
+.gold{color:var(--gold)} .blue{color:var(--blue)} .uiC{color:var(--ui)}
+b,strong{font-weight:700}
+.src{position:absolute;left:128px;right:420px;bottom:78px;font-size:var(--f4);color:var(--muted);line-height:1.2}
+.dark .src,.black .src{color:rgba(246,242,234,.6)}
+.credit{position:absolute;right:40px;bottom:78px;font-size:var(--f4);color:rgba(255,255,255,.82);text-shadow:0 1px 6px rgba(0,0,0,.6);z-index:3}
+.credit.onpaper{color:var(--muted);text-shadow:none}
+.rule{height:6px;width:120px;background:var(--gold);margin:28px 0}
+
+/* foto */
+.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shade{position:absolute;inset:0}
+.shade.bottom{background:linear-gradient(180deg,rgba(6,10,22,0) 30%,rgba(6,10,22,.9) 100%)}
+.shade.left{background:linear-gradient(90deg,rgba(6,10,22,.92) 0%,rgba(6,10,22,.7) 38%,rgba(6,10,22,0) 72%)}
+.shade.light{background:linear-gradient(180deg,rgba(6,10,22,0) 60%,rgba(6,10,22,.55) 100%)}
+.shade.none{display:none}
+.over{position:absolute;left:128px;right:128px;bottom:150px;color:#F6F2EA;z-index:2}
+.over.top{top:104px;bottom:auto}
+
+/* reveal bertahap */
+[data-step]{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease}
+[data-step].on{opacity:1;transform:none}
+svg [data-step]{transform:none}
+
+/* medali */
+.m{display:inline-block;width:30px;height:30px;border-radius:50%;vertical-align:middle;flex:none}
+.m.emas{background:var(--gold)} .m.perak{background:var(--silver)} .m.perunggu{background:var(--bronze)} .m.harapan{border:4px solid var(--grey)}
+.dots-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.mini-m .m{width:22px;height:22px}.mini-m .m.harapan{border-width:3px}
+.bigm .m{width:46px;height:46px}.bigm .m.harapan{border-width:5px}
+
+/* placeholder pembicara */
+.ph-box{border:5px dashed var(--ui);border-radius:10px;padding:56px 64px;background:repeating-linear-gradient(135deg,rgba(180,71,46,.05) 0 18px,rgba(180,71,46,0) 18px 36px)}
+.ph-box .tag{font-family:var(--display);font-size:var(--f4);font-weight:800;letter-spacing:.14em;color:var(--ui);text-transform:uppercase}
+
+/* HUD */
+#hud{position:absolute;left:0;right:0;bottom:0;height:62px;display:flex;align-items:center;justify-content:space-between;padding:0 40px 8px;font-family:var(--display);font-size:var(--f4);font-weight:600;color:var(--muted);z-index:40;pointer-events:none;letter-spacing:.02em}
+#hud .bar{position:absolute;left:0;bottom:0;height:6px;background:var(--gold);transition:width .4s ease}
+#hud .track{position:absolute;left:0;right:0;bottom:0;height:6px;background:rgba(0,0,0,.08)}
+#stage.on-dark #hud{color:rgba(246,242,234,.72)} #stage.on-dark #hud .track{background:rgba(255,255,255,.12)}
+#stage.hud-off #hud{opacity:0}
+
+/* catatan & loncat */
+#notes{position:fixed;left:0;right:0;bottom:0;max-height:42vh;overflow:auto;background:rgba(14,16,20,.95);color:#EDE7DA;font:18px/1.45 var(--text);padding:18px 28px;display:none;z-index:90;border-top:3px solid var(--gold)}
+#notes.show{display:block}
+#notes h4{font:700 14px var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:8px 0 4px}
+#jump{position:fixed;top:20px;right:24px;background:#16181D;color:#fff;font:700 28px var(--display);padding:8px 18px;border-radius:6px;display:none;z-index:95}
+
+/* animasi khusus */
+.grow{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0);transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.slide.active .grow{transform:scaleY(1)}
+.growx{transform-origin:0 50%;transform:scaleX(0);transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.slide.active .growx{transform:scaleX(1)}
+.draw{stroke-dasharray:var(--l,2000);stroke-dashoffset:var(--l,2000);transition:stroke-dashoffset 1.6s ease}
+.slide.active .draw{stroke-dashoffset:0}
+.dots circle{fill:#7E93BA;transition:fill .9s ease}
+.dots.on circle{fill:#DAD2C3}
+.dots.on circle.hl{fill:var(--gold)}
+.static *, .static{transition:none !important}
+@media (prefers-reduced-motion: reduce){
+  *{transition:none !important;animation:none !important}
+}
+
+/* ============ LAYOUT KHUSUS ============ */
+.cols{display:grid;gap:64px}
+.title-slide .t{font-size:var(--f1);font-weight:900;font-stretch:80%;line-height:.9;max-width:1300px}
+.bars .row{display:grid;grid-template-columns:520px 1fr 210px;align-items:center;gap:20px;height:56px}
+.bars .lab{font-size:var(--f4);text-align:right}
+.bars .bar{height:30px;background:var(--blue)}
+.bars .val{font-family:var(--display);font-size:var(--f4);font-weight:700;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;white-space:nowrap;font-size:var(--f4);font-family:var(--display);font-weight:700;letter-spacing:.06em;padding:2px 12px;border-radius:4px}
+.tag.luring{background:var(--blue);color:#fff} .tag.daring{background:var(--paper-2);color:var(--ink)}
+table.tim{border-collapse:collapse;width:100%}
+table.tim td{padding:11px 12px;border-top:2px solid var(--paper-2);vertical-align:top}
+table.tim tr:first-child td{border-top:none}
+.flag{font-family:var(--display);font-size:var(--f4);font-weight:700;color:var(--blue);white-space:nowrap}
+.flow{display:grid;grid-template-columns:repeat(7,1fr);gap:0;position:relative;margin-top:60px}
+.flow .st{padding:0 18px 0 0;position:relative}
+.flow .n{font-family:var(--display);font-size:var(--f2);font-weight:900;color:var(--blue);line-height:1}
+.flow .nat .n{color:var(--ink)}
+.ev{display:grid;grid-template-columns:repeat(6,1fr);gap:30px;margin-top:90px}
+.ev .yr{font-family:var(--display);font-size:var(--f2);font-weight:900;font-stretch:85%;color:var(--blue);line-height:1}
+.ev .who{font-weight:700;font-size:var(--f3);margin:14px 0 6px;line-height:1.1}
+.ev .what{font-size:var(--f4);color:var(--muted);line-height:1.3}
+.rub .row{display:grid;grid-template-columns:1fr 520px 110px;gap:18px;align-items:center;margin:6px 0}
+.rub .bar{height:34px;background:var(--grey)}
+.rub .bar.hl{background:var(--gold)}
+.rub .pct{font-family:var(--display);font-size:var(--f3);font-weight:800;text-align:right}
+.pod{display:grid;grid-template-columns:repeat(5,1fr);gap:30px;margin-top:40px}
+.pod .ph2{width:100%;height:210px;object-fit:cover;border-radius:4px;display:block}
+.pod .yr{font-family:var(--display);font-size:var(--f3);font-weight:900;color:var(--blue);margin:16px 0 6px}
+.pod .team{font-family:var(--display);font-size:var(--f3);font-weight:800;font-stretch:88%;line-height:1.05;margin:8px 0 8px}
+.gantt .row{display:grid;grid-template-columns:520px 1fr;align-items:center;height:56px}
+.gantt .lab{font-size:var(--f4);padding-right:24px;line-height:1.15}
+.gantt .lane{position:relative;height:100%;border-left:1px solid var(--paper-2)}
+.gantt .seg{position:absolute;top:14px;height:28px;border-radius:3px}
+.seg.kalian{background:var(--blue)} .seg.cigits{background:var(--gold)} .seg.nasional{background:var(--ink)}
+.months{display:grid;grid-template-columns:repeat(12,1fr);font-family:var(--display);font-size:var(--f4);font-weight:700;color:var(--muted)}
+.tips{display:grid;grid-template-columns:1fr 1fr;gap:34px 80px;margin-top:48px}
+.tips .n{font-family:var(--display);font-size:var(--f2);font-weight:900;color:var(--gold);line-height:.9;float:left;width:80px}
+.tips .h{font-family:var(--display);font-size:var(--f3);font-weight:800;line-height:1.1}
+.map .row{display:grid;grid-template-columns:660px 170px 1fr;align-items:center;height:86px;border-top:2px solid var(--paper-2)}
+.map .row:first-child{border-top:none}
+.map .line{height:4px;background:var(--blue);margin:0 28px;position:relative}
+.map .line:after{content:'';position:absolute;right:-2px;top:-9px;border-left:18px solid var(--blue);border-top:11px solid transparent;border-bottom:11px solid transparent}
+.call{display:grid;grid-template-columns:repeat(3,1fr);gap:60px;margin-top:70px}
+.call .d{font-family:var(--display);font-size:var(--f1);font-weight:900;color:var(--gold);line-height:.9}
+.call .u{font-family:var(--display);font-size:var(--f3);font-weight:800;margin:4px 0 18px}
+.call .s{font-size:var(--f3)}
+
+/* ============ PRESENTER ============ */
+body.presenter{background:#111317;color:#EDE7DA;overflow:auto}
+#pres{display:grid;grid-template-columns:1.55fr 1fr;grid-template-rows:auto 1fr;gap:18px;padding:18px;height:100vh}
+#pres .top{grid-column:1/3;display:flex;gap:34px;align-items:baseline;font:700 30px var(--display)}
+#pres .top .lbl{font:600 14px var(--display);letter-spacing:.12em;text-transform:uppercase;color:#9A927F;display:block}
+#pres .late{color:#E0775E}
+.mini{position:relative;overflow:hidden;background:#000;border-radius:6px}
+.mini .ms{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;background:var(--paper);overflow:hidden;color:var(--ink);font-size:var(--f3);line-height:1.28;font-family:var(--text)}
+#pres .notes{font:20px/1.5 var(--text);overflow:auto;background:#1A1D22;border-radius:6px;padding:16px 20px}
+#pres .notes h4{font:700 14px var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:12px 0 4px}
+#pres .lab2{font:600 14px var(--display);letter-spacing:.12em;text-transform:uppercase;color:#9A927F;margin:4px 0 6px}
+
+/* rekap per divisi */
+table.rekap{width:100%;border-collapse:collapse;margin-top:30px}
+table.rekap th{background:var(--blue);color:#fff;font-family:var(--display);font-size:var(--f4);font-weight:700;padding:12px 14px;text-align:center}
+table.rekap td{font-size:var(--f4);padding:6px 14px;height:56px;text-align:center;border-bottom:2px solid var(--paper-2)}
+table.rekap tr.kosong td{background:var(--ui-soft)}
+table.rekap .m{width:26px;height:26px}
+</style>
+</head>
+<body>
+<div id="viewport"><div id="stage"><div id="slides"></div><div id="hud"><span id="hud-babak"></span><span id="hud-num"></span><div class="track"></div><div class="bar"></div></div></div></div>
+<div id="notes"></div>
+<div id="jump"></div>
+
+<!-- Data: salinan utuh data/gemastik.json (satu-satunya sumber angka). Jangan diubah manual; jalankan ulang skrip build bila data berubah. -->
+<script type="application/json" id="gemastik-data">{"_meta": {"dibuat": "2026-12-04", "cakupan": "Fokus 2021-2026 (GEMASTIK XIV-XIX)", "aturan": "Setiap angka punya sumber[]; status 'belum_terverifikasi' = jangan tampil sebagai fakta tanpa penanda."}, "tentang": {"nama": "Pagelaran Mahasiswa Nasional Bidang Teknologi Informasi dan Komunikasi (GEMASTIK)", "penyelenggara_2026": "Direktorat Pembelajaran dan Kemahasiswaan (Belmawa), Ditjen Dikti, Kemdiktisaintek", "edisi_2026": "ke-19 (XIX); tema 'Berdampak, Inklusif, dan Berkelanjutan menuju Masyarakat Cerdas'", "piala": {"nama": "Samyakbya Padesa Widya", "arti": "Informasi yang Benar untuk Pengetahuan", "bentuk": "piala bergilir dan piala tetap", "penentuan_juara_umum": "perolehan medali terbanyak menurut sistem olimpiade (emas dulu, lalu perak, lalu perunggu); juara harapan non-medali", "ejaan_lain": ["Samakbya Padhesa Widya (ITS News 2021/2022)", "Samyakbya Padhesa Widya (Ditmawa/ITS 2023)"], "sumber": ["https://coregemastik.kemdiktisaintek.go.id/static/Panduan-GEMASTIK-2026.pdf", "https://rm.id/baca-berita/nasional/334659/borong-6-emas-ui-juara-umum-gemastik-3-tahun-beruntun", "https://www.its.ac.id/news/tak-tergoyahkan-its-pertahankan-juara-umum-gemastik-xv/", "https://kemdiktisaintek.go.id/kabar-dikti/tiga-kali-berturut-turut-its-raih-juara-umum-gemastik-2023/"], "catatan": ""}, "divisi": ["I Pemrograman", "II Keamanan Siber", "III Penambangan Data", "IV Desain Pengalaman Pengguna", "V Animasi", "VI Kota Cerdas", "VII Karya Tulis Ilmiah", "VIII Pengembangan Perangkat Lunak", "IX Piranti Cerdas, Sistem Benam & IoT", "X Pengembangan Aplikasi Permainan", "XI Pengembangan Bisnis TIK"], "format_final_2026": "Divisi I-III luring penuh di BINUS; Divisi IV-XI daring penuh (presentasi/demo berupa rekaman video MP4 720p maks. 10 menit)", "medali_per_tahun": "3 x 11 = 33 medali; peringkat IV = Harapan (sertifikat saja)", "kesehatan_dalam_lingkup": "Panduan 2026 menyebut 'kesehatan' sebagai salah satu lingkup masalah; Divisi IX menyebut 'dunia kesehatan dan well-being, dukungan teknologi asistif untuk disabilitas atau pasien yang sakit'.", "sumber": ["https://coregemastik.kemdiktisaintek.go.id/static/Panduan-GEMASTIK-2026.pdf"], "skala_peserta": [{"tahun": 2021, "edisi": "XIV", "tim_terdaftar": 3164, "pt": 210, "sumber": ["https://coregemastik.kemdiktisaintek.go.id/static/Panduan-GEMASTIK-2026.pdf"]}, {"tahun": 2022, "edisi": "XV", "tim_terdaftar": 2577, "pt": 153, "sumber": ["https://coregemastik.kemdiktisaintek.go.id/static/Panduan-GEMASTIK-2026.pdf"]}, {"tahun": 2023, "edisi": "XVI", "tim_terdaftar": 2781, "pt": 203, "sumber": ["https://coregemastik.kemdiktisaintek.go.id/static/Panduan-GEMASTIK-2026.pdf"]}, {"tahun": 2024, "edisi": "XVII", "tim_terdaftar": 3390, "pt": 402, "finalis_tim": 220, "finalis_mahasiswa": 649, "finalis_pt": 64, "sumber": ["https://coregemastik.kemdiktisaintek.go.id/static/Panduan-GEMASTIK-2026.pdf", "https://unnes.ac.id/sukses-gelar-gemastik-2024-unnes-kuatkan-komitmen-dukung-pengembangan-talenta-muda/"], "catatan": "64 PT = PT yang ikut final (UNNES)."}, {"tahun": 2025, "edisi": "XVIII", "tim_terdaftar": 2997, "pt": 218, "finalis_tim": 220, "sumber": ["https://coregemastik.kemdiktisaintek.go.id/static/Panduan-GEMASTIK-2026.pdf"], "catatan": "Laporan Tel-U (tidak bisa diakses langsung) menyebut 2.993 tim; dipakai angka panduan resmi."}, {"tahun": 2026, "edisi": "XIX", "tim_terdaftar": 3367, "pt": 208, "finalis_tim": 220, "finalis_pt": 60, "acceptance_rate_persen": 6.53, "sumber": ["https://gemastik.kemdiktisaintek.go.id/landing/statistik", "https://www.its.ac.id/?p=73064", "https://binus.ac.id/kemanggisan/2026/11/binus-university-jadi-tuan-rumah-gemastik-xix-2026/"]}], "pendaftar_per_divisi_2026": {"Pemrograman": 255, "Keamanan Siber": 374, "Penambangan Data": 332, "Desain Pengalaman Pengguna": 439, "Animasi": 94, "Kota Cerdas": 268, "Karya Tulis Ilmiah": 337, "Pengembangan Perangkat Lunak": 478, "Piranti Cerdas, Sistem Benam & IoT": 246, "Pengembangan Aplikasi Permainan": 301, "Pengembangan Bisnis TIK": 243, "_total": 3367, "_sumber": ["https://gemastik.kemdiktisaintek.go.id/landing/statistik"]}, "pengertian": "Program Direktorat Pembelajaran dan Kemahasiswaan (Belmawa), Ditjen Dikti, Kemdiktisaintek untuk meningkatkan kompetensi mahasiswa sebagai agen perubahan di bidang TIK. Tahun 2026 digelar ke-19 kalinya. Pesertanya mahasiswa S1/diploma yang terdaftar di PDDIKTI; pendaftaran gratis.", "tujuan": ["Wahana penguasaan TIK bagi mahasiswa, termasuk teknologi terkini seperti kecerdasan artifisial.", "Media bagi mahasiswa untuk terus berkarya dan berinovasi di bidang TIK.", "Menjadikan karya mahasiswa solusi nyata bagi masalah di lingkungan sekitar dan masyarakat."], "tujuan_sumber": ["https://coregemastik.kemdiktisaintek.go.id/static/Panduan-GEMASTIK-2026.pdf (Bab I.A, I.C, II.F)"], "level": {"teks": "GEMASTIK termasuk daftar resmi kompetisi tingkat nasional Belmawa Kemdiktisaintek, bersama PIMNAS, PKM, ONMIPA PT, PILMAPRES, KRI, dan lainnya. Prestasinya otomatis tercatat di SIMKATMAWA tanpa perlu dilaporkan kampus. Skor SIMKATMAWA GEMASTIK: Juara I 100, II 90, III 80, Harapan 70, Juara Umum 50.", "sumber": ["Panduan SIMKATMAWA 2026, Bab VI Penilaian Kompetisi Belmawa (https://lldikti3.kemdiktisaintek.go.id/wp-content/uploads/2026/02/5_doc_1771561362.pdf)", "Portal Kompetisi Kemdiktisaintek 2026 (https://kompetisicerdas.kemdiktisaintek.go.id/)", "https://coregemastik.kemdiktisaintek.go.id/static/Panduan-GEMASTIK-2026.pdf"], "catatan": "Sebelumnya (2022-2024) GEMASTIK disebut program Pusat Prestasi Nasional (Puspresnas)."}}, "its_per_tahun": [{"tahun": 2021, "edisi": "XIV", "tuan_rumah": "daring (diselenggarakan Puspresnas; lihat catatan)", "posisi_its": 1, "medali_its": {"emas": 2, "perak": 2, "perunggu": 5, "harapan": 4}, "finalis_its": 28, "juara_umum": "ITS", "catatan": "Juara umum + medali terbanyak (9 medali). Klasemen resmi di layar: ITS 2-2-5, ITB 2-0-2, Telkom 1-2-1 -> emas imbang dengan ITB, ITS menang di PERAK. 'Merebut juara umum lagi setelah 10 tahun' (sejak 2011). Ketua kontingen Ika Nurkhasanah (ejaan artikel: Nurkasanah). Juga 1 juara poster.", "sumber": ["https://www.its.ac.id/news/its-sukses-rengkuh-juara-umum-gemastik-2021/", "https://www.its.ac.id/news/wp-content/uploads/sites/2/2021/10/WhatsApp-Image-2021-10-07-at-8.21.38-PM.jpeg"], "status": "terverifikasi"}, {"tahun": 2022, "edisi": "XV", "tuan_rumah": "Universitas Brawijaya", "posisi_its": 1, "medali_its": {"emas": 3, "perak": 1, "perunggu": 4, "harapan": 1}, "finalis_its": 24, "juara_umum": "ITS", "catatan": "Juara umum + emas terbanyak. Klasemen resmi di layar: ITS 3-1-4, UI 2-3-2, PENS 2-0-1, ITB 1-2-0. UI menyebut dirinya 'kalah tipis'. Koordinator CiGITS Irzal Ahmad Sabilla. Penutupan Kamis 24 Nov 2022.", "sumber": ["https://www.its.ac.id/news/tak-tergoyahkan-its-pertahankan-juara-umum-gemastik-xv/", "https://kemahasiswaan.ui.ac.id/prestasi-mahasiswa-ui-dalam-gemastik-2022-kemendikbudristek/", "https://www.its.ac.id/news/wp-content/uploads/sites/2/2022/11/WhatsApp-Image-2022-11-24-at-20.46.05.jpeg"], "status": "terverifikasi"}, {"tahun": 2023, "edisi": "XVI", "tuan_rumah": "Universitas Brawijaya", "posisi_its": 1, "medali_its": {"emas": 1, "perak": 4, "perunggu": 0, "harapan": 1}, "finalis_its": 17, "juara_umum": "ITS", "catatan": "Juara umum 3x beruntun (hattrick). Penutupan Jumat 15 Sep 2023. Kota Cerdas: ITS ambil juara 1, 2, harapan. KONFLIK: Ditmawa menulis '1 emas, 4 perak, 1 perunggu, 1 harapan'; ITS News/Kemdiktisaintek menulis '1 emas, 4 perak, 1 harapan' dan daftar timnya hanya 6 -> dipakai versi 6 gelar.", "konflik": true, "sumber": ["https://kemdiktisaintek.go.id/kabar-dikti/tiga-kali-berturut-turut-its-raih-juara-umum-gemastik-2023/", "https://www.its.ac.id/kemahasiswaan/?p=1620"], "status": "terverifikasi"}, {"tahun": 2024, "edisi": "XVII", "tuan_rumah": "Universitas Negeri Semarang (UNNES)", "posisi_its": 2, "medali_its": {"emas": 4, "perak": 0, "perunggu": 2, "harapan": 2}, "finalis_its": null, "juara_umum": "UI", "catatan": "8 gelar + 2 Best Paper. UI 4 emas 4 perak 1 perunggu 2 harapan (11 gelar) -> emas imbang 4-4, UI menang di PERAK. ITB peringkat 3 (3 gelar). Penutupan Rabu 26 Sep 2024. Koordinator Tim Kawal Yogantara S. Dharmawan.", "sumber": ["https://www.its.ac.id/news/membanggakan-raihan-emas-its-melonjak-pada-gemastik-xvii-2024/", "https://unnes.ac.id/sukses-gelar-gemastik-2024-unnes-kuatkan-komitmen-dukung-pengembangan-talenta-muda/", "https://www.antaranews.com/berita/4376342/ui-raih-juara-umum-gemastik-untuk-kesembilan-kalinya"], "status": "terverifikasi"}, {"tahun": 2025, "edisi": "XVIII", "tuan_rumah": "Telkom University (Bandung)", "posisi_its": 2, "medali_its": {"emas": 3, "perak": 2, "perunggu": 2, "harapan": 2}, "finalis_its": 25, "juara_umum": "UI", "catatan": "9 gelar dari 6 divisi; sapu bersih Divisi IX IoT (SAS TB Sense, YONO, Masuk Surga). UI 4 emas 1 perak 1 perunggu 2 harapan (8 gelar) -> ITS lebih banyak gelar, kalah emas (3 vs 4). ITS finalis terbanyak (25 tim). Final 27-30 Okt 2025; penutupan Kamis 30 Okt. Koordinator Aldinata Rizky Revanda. Pelepasan kontingen di Hall Lt. 11 Tower 2 ITS (14 Okt 2025).", "sumber": ["https://www.its.ac.id/kemahasiswaan/its-juara-umum-ii-gemastik-18/", "https://www.its.ac.id/news/sabet-sembilan-gelar-juara-its-sukses-mendominasi-gemastik-2025/", "https://rri.co.id/surabaya/iptek/1951647/its-raih-sembilan-gelar-juara-di-gemastik-2025", "https://www.its.ac.id/news/mendominasi-its-antarkan-25-tim-mahasiswa-menuju-final-gemastik-2025/", "https://cs.ui.ac.id/2026/04/07/tim-gemastik-18-ui-terima-penghargaan-pada-malam-anugerah-pilmapres-ui-2026/"], "status": "terverifikasi"}, {"tahun": 2026, "edisi": "XIX", "tuan_rumah": "BINUS University (@Alam Sutera, Tangerang)", "posisi_its": 2, "medali_its": {"emas": 3, "perak": 0, "perunggu": 1, "harapan": 2}, "finalis_its": 24, "juara_umum": "UI", "catatan": "6 gelar di 5 divisi. UI 6 emas 2 perak 2 perunggu 3 harapan (13 gelar, 6 dari 11 emas), juara umum 3x beruntun, total 11x sepanjang sejarah. Final 10-13 Nov 2026; penutupan Jumat 13 Nov. Koordinator Fuad Dary Rosyadi.", "sumber": ["https://www.its.ac.id/?p=73064", "https://www.pawartajatim.com/boyong-enam-gelar-juara-its-pertahankan-top-2-gemastik-2026/", "https://rm.id/baca-berita/nasional/334659/borong-6-emas-ui-juara-umum-gemastik-3-tahun-beruntun", "https://siap.viva.co.id/news/29121-sabet-6-medali-emas-ui-pertahankan-gelar-juara-umum-gemastik-tiga-tahun-beruntun", "https://data.goodstats.id/statistic/its-dan-ui-memimpin-ini-12-kampus-penguasa-final-gemastik-2026-idisB"], "status": "terverifikasi"}], "pesaing_per_tahun": [{"tahun": 2021, "pt": "ITB", "medali": {"emas": 2, "perak": 0, "perunggu": 2, "harapan": null}, "posisi": 2, "sumber": ["https://www.its.ac.id/news/its-sukses-rengkuh-juara-umum-gemastik-2021/", "https://www.its.ac.id/news/wp-content/uploads/sites/2/2021/10/WhatsApp-Image-2021-10-07-at-8.21.38-PM.jpeg"]}, {"tahun": 2021, "pt": "Universitas Telkom", "medali": {"emas": 1, "perak": 2, "perunggu": 1, "harapan": null}, "posisi": 3, "sumber": ["https://www.its.ac.id/news/its-sukses-rengkuh-juara-umum-gemastik-2021/", "https://www.its.ac.id/news/wp-content/uploads/sites/2/2021/10/WhatsApp-Image-2021-10-07-at-8.21.38-PM.jpeg"]}, {"tahun": 2021, "pt": "UI", "medali": {"emas": 0, "perak": 2, "perunggu": 0, "harapan": null}, "posisi": null, "sumber": ["https://www.its.ac.id/news/wp-content/uploads/sites/2/2021/10/WhatsApp-Image-2021-10-07-at-8.21.38-PM.jpeg"], "catatan": "Dibaca dari foto klasemen."}, {"tahun": 2022, "pt": "UI", "medali": {"emas": 2, "perak": 3, "perunggu": 2, "harapan": null}, "posisi": 2, "sumber": ["https://kemahasiswaan.ui.ac.id/prestasi-mahasiswa-ui-dalam-gemastik-2022-kemendikbudristek/", "https://www.its.ac.id/news/wp-content/uploads/sites/2/2022/11/WhatsApp-Image-2022-11-24-at-20.46.05.jpeg"], "catatan": "Media (Gatra/Tempo/Antara) menulis '3 juara 1, 3 juara 2, 1 juara 3'; dipakai klasemen resmi di layar + situs UI."}, {"tahun": 2022, "pt": "PENS", "medali": {"emas": 2, "perak": 0, "perunggu": 1, "harapan": null}, "posisi": 3, "sumber": ["https://www.its.ac.id/news/wp-content/uploads/sites/2/2022/11/WhatsApp-Image-2022-11-24-at-20.46.05.jpeg"]}, {"tahun": 2022, "pt": "ITB", "medali": {"emas": 1, "perak": 2, "perunggu": 0, "harapan": null}, "posisi": 4, "sumber": ["https://www.its.ac.id/news/wp-content/uploads/sites/2/2022/11/WhatsApp-Image-2022-11-24-at-20.46.05.jpeg"]}, {"tahun": 2024, "pt": "UI", "medali": {"emas": 4, "perak": 4, "perunggu": 1, "harapan": 2}, "posisi": 1, "sumber": ["https://www.antaranews.com/berita/4376342/ui-raih-juara-umum-gemastik-untuk-kesembilan-kalinya", "https://unnes.ac.id/sukses-gelar-gemastik-2024-unnes-kuatkan-komitmen-dukung-pengembangan-talenta-muda/"], "catatan": "Juara umum ke-9 dalam 17 edisi."}, {"tahun": 2024, "pt": "ITB", "medali": null, "posisi": 3, "sumber": ["https://unnes.ac.id/sukses-gelar-gemastik-2024-unnes-kuatkan-komitmen-dukung-pengembangan-talenta-muda/"], "catatan": "3 gelar (rincian medali tidak disebut)."}, {"tahun": 2025, "pt": "UI", "medali": {"emas": 4, "perak": 1, "perunggu": 1, "harapan": 2}, "posisi": 1, "sumber": ["https://cs.ui.ac.id/2026/04/07/tim-gemastik-18-ui-terima-penghargaan-pada-malam-anugerah-pilmapres-ui-2026/"], "catatan": "Juara umum ke-10 dari 18 edisi; + Best Paper & Best Defender."}, {"tahun": 2026, "pt": "UI", "medali": {"emas": 6, "perak": 2, "perunggu": 2, "harapan": 3}, "posisi": 1, "sumber": ["https://rm.id/baca-berita/nasional/334659/borong-6-emas-ui-juara-umum-gemastik-3-tahun-beruntun", "https://siap.viva.co.id/news/29121-sabet-6-medali-emas-ui-pertahankan-gelar-juara-umum-gemastik-tiga-tahun-beruntun"], "catatan": "Juara umum ke-11; 24 tim finalis; 13 gelar di 10 dari 11 divisi."}], "tiga_era_catatan": "Dalam cakupan 2021-2026: era ITS 2021-2023 (juara umum 3x beruntun), era UI 2024-2026 (juara umum 3x beruntun). Pola: dua kali hasil ditentukan PERAK ketika emas imbang (2021 ITS menang vs ITB; 2024 ITS kalah vs UI).", "tim_its": [{"tahun": 2021, "tim": "Average Kuliah Online Enjoyer", "divisi": "Keamanan Siber", "medali": "emas", "anggota": [], "pembimbing": null, "ide_karya": null, "sumber": ["https://www.its.ac.id/news/its-sukses-rengkuh-juara-umum-gemastik-2021/"], "status": "terverifikasi"}, {"tahun": 2021, "tim": "Phantom V", "divisi": "Kota Cerdas", "medali": "emas", "anggota": [], "pembimbing": null, "ide_karya": "Sistem cerdas terintegrasi untuk contact tracing dan deteksi dini Covid-19 (Smart Government)", "sumber": ["https://www.its.ac.id/news/its-sukses-rengkuh-juara-umum-gemastik-2021/"], "status": "terverifikasi"}, {"tahun": 2021, "tim": "Go Go Haf", "divisi": "Kota Cerdas", "medali": "perak", "anggota": [], "pembimbing": null, "ide_karya": null, "sumber": ["https://www.its.ac.id/news/its-sukses-rengkuh-juara-umum-gemastik-2021/"], "status": "terverifikasi"}, {"tahun": 2021, "tim": "Sehat", "divisi": "Pengembangan Perangkat Lunak", "medali": "perak", "anggota": [], "pembimbing": null, "ide_karya": null, "sumber": ["https://www.its.ac.id/news/its-sukses-rengkuh-juara-umum-gemastik-2021/"], "status": "terverifikasi", "catatan": "Nama tim bertema kesehatan; isi karya dan departemen belum ditemukan."}, {"tahun": 2021, "tim": "DPP-C-Kelompok 7", "divisi": "Desain Pengalaman Pengguna", "medali": "perunggu", "anggota": [], "pembimbing": null, "ide_karya": null, "sumber": ["https://www.its.ac.id/news/its-sukses-rengkuh-juara-umum-gemastik-2021/"], "status": "terverifikasi"}, {"tahun": 2021, "tim": "Lembuswana", "divisi": "Kota Cerdas", "medali": "perunggu", "anggota": [], "pembimbing": null, "ide_karya": null, "sumber": ["https://www.its.ac.id/news/its-sukses-rengkuh-juara-umum-gemastik-2021/"], "status": "terverifikasi"}, {"tahun": 2021, "tim": "Alive", "divisi": "Piranti Cerdas, Sistem Benam & IoT", "medali": "perunggu", "anggota": [], "pembimbing": null, "ide_karya": null, "sumber": ["https://www.its.ac.id/news/its-sukses-rengkuh-juara-umum-gemastik-2021/"], "status": "terverifikasi"}, {"tahun": 2021, "tim": "Apaya", "divisi": "Pengembangan Aplikasi Permainan", "medali": "perunggu", "anggota": [], "pembimbing": null, "ide_karya": null, "sumber": ["https://www.its.ac.id/news/its-sukses-rengkuh-juara-umum-gemastik-2021/"], "status": "terverifikasi"}, {"tahun": 2021, "tim": "Han Jip Yeong", "divisi": "Pengembangan Bisnis TIK", "medali": "perunggu", "anggota": [], "pembimbing": null, "ide_karya": null, "sumber": ["https://www.its.ac.id/news/its-sukses-rengkuh-juara-umum-gemastik-2021/"], "status": "terverifikasi"}, {"tahun": 2021, "tim": "Signal", "divisi": "Penambangan Data", "medali": "harapan", "anggota": [], "pembimbing": null, "ide_karya": null, "sumber": ["https://www.its.ac.id/news/its-sukses-rengkuh-juara-umum-gemastik-2021/"], "status": "terverifikasi"}, {"tahun": 2021, "tim": "Arutala", "divisi": "Animasi", "medali": "harapan", "anggota": [], "pembimbing": null, "ide_karya": null, "sumber": ["https://www.its.ac.id/news/its-sukses-rengkuh-juara-umum-gemastik-2021/"], "status": "terverifikasi"}, {"tahun": 2021, "tim": "Reagtifity", "divisi": "Piranti Cerdas, Sistem Benam & IoT", "medali": "harapan", "anggota": [], "pembimbing": null, "ide_karya": null, "sumber": ["https://www.its.ac.id/news/its-sukses-rengkuh-juara-umum-gemastik-2021/"], "status": "terverifikasi"}, {"tahun": 2021, "tim": "Guardians", "divisi": "Pengembangan Bisnis TIK", "medali": "harapan", "anggota": [], "pembimbing": null, "ide_karya": null, "sumber": ["https://www.its.ac.id/news/its-sukses-rengkuh-juara-umum-gemastik-2021/"], "status": "terverifikasi", "catatan": "Juga meraih juara poster."}, {"tahun": 2022, "tim": "NTS", "divisi": "Pengembangan Perangkat Lunak", "medali": "emas", "anggota": [], "pembimbing": null, "ide_karya": "KIAD (Kumpulan Informasi Aksesibilitas untuk Penyandang Disabilitas): aplikasi pencarian fasilitas untuk penyandang disabilitas", "sumber": ["https://www.its.ac.id/news/tak-tergoyahkan-its-pertahankan-juara-umum-gemastik-xv/"], "status": "terverifikasi"}, {"tahun": 2022, "tim": "Naraya", "divisi": "Karya Tulis Ilmiah", "medali": "emas", "anggota": [{"nama": "Fiqey Indriati Eka Sari", "departemen": "Teknik Informatika"}, {"nama": "Nur Hidayati", "departemen": null}, {"nama": "Muchamad Maroqi Abdul Jalil", "departemen": null}], "pembimbing": "Dini Adni Navastara, S.Kom., M.Kom.", "ide_karya": "SahabatCAPD: asisten virtual berbasis AI & AR untuk mencegah komplikasi CAPD pada pasien gagal ginjal kronis", "sumber": ["https://www.its.ac.id/news/tak-tergoyahkan-its-pertahankan-juara-umum-gemastik-xv/", "https://www.its.ac.id/news/kembangkan-sahabatcapd-tim-naraya-its-permudah-pasien-terapi/"], "status": "terverifikasi", "catatan": "Tema kesehatan. Departemen dua anggota lain belum disebut sumber."}, {"tahun": 2022, "tim": "Fiture", "divisi": "Kota Cerdas", "medali": "emas", "anggota": [], "pembimbing": null, "ide_karya": null, "sumber": ["https://www.its.ac.id/news/tak-tergoyahkan-its-pertahankan-juara-umum-gemastik-xv/"], "status": "terverifikasi"}, {"tahun": 2022, "tim": "Outliers", "divisi": "Kota Cerdas", "medali": "perak", "anggota": [], "pembimbing": null, "ide_karya": null, "sumber": ["https://www.its.ac.id/news/tak-tergoyahkan-its-pertahankan-juara-umum-gemastik-xv/"], "status": "terverifikasi"}, {"tahun": 2022, "tim": "Reveluv", "divisi": "Desain Pengalaman Pengguna", "medali": "perunggu", "anggota": [], "pembimbing": null, "ide_karya": null, "sumber": ["https://www.its.ac.id/news/tak-tergoyahkan-its-pertahankan-juara-umum-gemastik-xv/"], "status": "terverifikasi"}, {"tahun": 2022, "tim": "Wijaya Rupa", "divisi": "Animasi", "medali": "perunggu", "anggota": [], "pembimbing": null, "ide_karya": null, "sumber": ["https://www.its.ac.id/news/tak-tergoyahkan-its-pertahankan-juara-umum-gemastik-xv/"], "status": "terverifikasi"}, {"tahun": 2022, "tim": "Pholeos", "divisi": "Kota Cerdas", "medali": "perunggu", "anggota": [], "pembimbing": null, "ide_karya": null, "sumber": ["https://www.its.ac.id/news/tak-tergoyahkan-its-pertahankan-juara-umum-gemastik-xv/"], "status": "terverifikasi"}, {"tahun": 2022, "tim": "Sapu Jagat", "divisi": "Karya Tulis Ilmiah", "medali": "perunggu", "anggota": [], "pembimbing": null, "ide_karya": null, "sumber": ["https://www.its.ac.id/news/tak-tergoyahkan-its-pertahankan-juara-umum-gemastik-xv/"], "status": "terverifikasi"}, {"tahun": 2022, "tim": "RED", "divisi": "Pengembangan Perangkat Lunak", "medali": "harapan", "anggota": [], "pembimbing": null, "ide_karya": null, "sumber": ["https://www.its.ac.id/news/tak-tergoyahkan-its-pertahankan-juara-umum-gemastik-xv/"], "status": "terverifikasi"}, {"tahun": 2023, "tim": "PowerBuffGirl!!", "divisi": "Kota Cerdas", "medali": "emas", "anggota": [], "pembimbing": null, "ide_karya": null, "sumber": ["https://kemdiktisaintek.go.id/kabar-dikti/tiga-kali-berturut-turut-its-raih-juara-umum-gemastik-2023/"], "status": "terverifikasi"}, {"tahun": 2023, "tim": "Oriental Don", "divisi": "Kota Cerdas", "medali": "perak", "anggota": [], "pembimbing": null, "ide_karya": null, "sumber": ["https://kemdiktisaintek.go.id/kabar-dikti/tiga-kali-berturut-turut-its-raih-juara-umum-gemastik-2023/"], "status": "terverifikasi"}, {"tahun": 2023, "tim": "CTRL+S", "divisi": "Animasi", "medali": "perak", "anggota": [], "pembimbing": null, "ide_karya": "Animasi berjudul Aksara Swara", "sumber": ["https://kemdiktisaintek.go.id/kabar-dikti/tiga-kali-berturut-turut-its-raih-juara-umum-gemastik-2023/"], "status": "terverifikasi"}, {"tahun": 2023, "tim": "Fafife", "divisi": "Pengembangan Perangkat Lunak", "medali": "perak", "anggota": [], "pembimbing": null, "ide_karya": "SIPHalal", "sumber": ["https://kemdiktisaintek.go.id/kabar-dikti/tiga-kali-berturut-turut-its-raih-juara-umum-gemastik-2023/"], "status": "terverifikasi"}, {"tahun": 2023, "tim": "Slumber Squad", "divisi": "Piranti Cerdas, Sistem Benam & IoT", "medali": "perak", "anggota": [{"nama": "Rima Amalia", "departemen": "Teknik Biomedik"}, {"nama": "Firdausa Sonna Anggara Resta", "departemen": "Teknik Biomedik"}, {"nama": "Mu'afa Ali Syakir", "departemen": "Teknik Biomedik"}], "pembimbing": "Nada Fitrieyatul Hikmah, S.T., M.T.", "ide_karya": "I-Sleep: kasur cerdas pendeteksi obstructive sleep apnea secara non-kontak (kain konduktif + elektroda, analisis sinyal jantung, k-NN), akurasi 92%", "sumber": ["https://kemdiktisaintek.go.id/kabar-dikti/tiga-kali-berturut-turut-its-raih-juara-umum-gemastik-2023/", "https://www.its.ac.id/tbiomedik/?p=10496", "https://kemdiktisaintek.go.id/kabar-dikti/mahasiswa-its-rancang-kasur-cerdas-pendeteksi-sleep-apnea/"], "status": "terverifikasi"}, {"tahun": 2023, "tim": "Parahyangan", "divisi": "Kota Cerdas", "medali": "harapan", "anggota": [], "pembimbing": null, "ide_karya": null, "sumber": ["https://kemdiktisaintek.go.id/kabar-dikti/tiga-kali-berturut-turut-its-raih-juara-umum-gemastik-2023/"], "status": "terverifikasi"}, {"tahun": 2024, "tim": "Memory Reboot", "divisi": "Piranti Cerdas, Sistem Benam & IoT", "medali": "emas", "anggota": [], "pembimbing": null, "ide_karya": null, "sumber": ["https://www.its.ac.id/news/membanggakan-raihan-emas-its-melonjak-pada-gemastik-xvii-2024/"], "status": "terverifikasi", "catatan": "Juga Best Paper."}, {"tahun": 2024, "tim": "Timses AITIES", "divisi": "Desain Pengalaman Pengguna", "medali": "emas", "anggota": [], "pembimbing": null, "ide_karya": null, "sumber": ["https://www.its.ac.id/news/membanggakan-raihan-emas-its-melonjak-pada-gemastik-xvii-2024/"], "status": "terverifikasi", "catatan": "Juga Best Paper."}, {"tahun": 2024, "tim": "Go Gangster", "divisi": "Kota Cerdas", "medali": "emas", "anggota": [], "pembimbing": null, "ide_karya": null, "sumber": ["https://www.its.ac.id/news/membanggakan-raihan-emas-its-melonjak-pada-gemastik-xvii-2024/"], "status": "terverifikasi"}, {"tahun": 2024, "tim": "We CAN", "divisi": "Karya Tulis Ilmiah", "medali": "emas", "anggota": [{"nama": "Anadya Ghina Salsabila", "departemen": "Teknik Biomedik"}, {"nama": "Nadiya Azka", "departemen": "Teknik Biomedik"}, {"nama": "Michelle Casey", "departemen": "Teknik Biomedik"}], "pembimbing": "Nada Fitrieyatul Hikmah, S.T., M.T.", "ide_karya": "VisMoIR: deteksi tanda vital (suhu, napas, detak jantung) tanpa kontak dengan kamera termal inframerah + adaptive spatio-temporal filtering + XGBoost; akurasi CAND suhu 99,57%, napas 95,35%, jantung 98,71%", "sumber": ["https://www.its.ac.id/news/membanggakan-raihan-emas-its-melonjak-pada-gemastik-xvii-2024/", "https://www.its.ac.id/tbiomedik/?p=11549", "https://kemdiktisaintek.go.id/news/article/mahasiswa-its-kembangkan-aplikasi-deteksi-tanda-vital-non-kontak"], "status": "terverifikasi", "catatan": "Halaman tbiomedik salah tulis 'Gemastik XVI'; yang benar XVII 2024. Ejaan nama tim: 'We Can' / 'We CAN' / 'WE CAN'."}, {"tahun": 2024, "tim": "Frequency Freaks", "divisi": "Kota Cerdas", "medali": "perunggu", "anggota": [], "pembimbing": null, "ide_karya": null, "sumber": ["https://www.its.ac.id/news/membanggakan-raihan-emas-its-melonjak-pada-gemastik-xvii-2024/"], "status": "terverifikasi"}, {"tahun": 2024, "tim": "PIXEL", "divisi": "Desain Pengalaman Pengguna", "medali": "perunggu", "anggota": [], "pembimbing": null, "ide_karya": null, "sumber": ["https://www.its.ac.id/news/membanggakan-raihan-emas-its-melonjak-pada-gemastik-xvii-2024/"], "status": "terverifikasi"}, {"tahun": 2024, "tim": "ITS HCS Kos0ng Fans Club", "divisi": "Keamanan Siber", "medali": "harapan", "anggota": [], "pembimbing": null, "ide_karya": null, "sumber": ["https://www.its.ac.id/news/membanggakan-raihan-emas-its-melonjak-pada-gemastik-xvii-2024/"], "status": "terverifikasi"}, {"tahun": 2024, "tim": "Sambel Telur", "divisi": "Piranti Cerdas, Sistem Benam & IoT", "medali": "harapan", "anggota": [], "pembimbing": null, "ide_karya": null, "sumber": ["https://www.its.ac.id/news/membanggakan-raihan-emas-its-melonjak-pada-gemastik-xvii-2024/"], "status": "terverifikasi"}, {"tahun": 2025, "tim": "InnoVate", "divisi": "Desain Pengalaman Pengguna", "medali": "emas", "anggota": [{"nama": "Nadia Ayula Assyaputri", "departemen": "Sistem Informasi"}, {"nama": "Muhammad Razan Parisya Putra", "departemen": "Sistem Informasi"}, {"nama": "Muhammad Ridho Utomo", "departemen": "Sistem Informasi"}], "pembimbing": "Retno Aulia Vinarti, S.Kom., M.Kom., Ph.D.", "ide_karya": "RawatKasih: asisten caregiver di panti wreda (jadwal obat, serah terima shift) dan penghubung keluarga lansia", "sumber": ["https://www.its.ac.id/kemahasiswaan/its-juara-umum-ii-gemastik-18/", "https://www.its.ac.id/news/sabet-sembilan-gelar-juara-its-sukses-mendominasi-gemastik-2025/", "https://www.its.ac.id/blog/tim-innovate-raih-juara-1-gemastik-2025-dengan-aplikasi-rawatkasih/"], "status": "terverifikasi"}, {"tahun": 2025, "tim": "DOAlert", "divisi": "Pengembangan Perangkat Lunak", "medali": "emas", "anggota": [{"nama": "Ahmad Naufal Farras", "departemen": "Rekayasa Kecerdasan Artifisial"}, {"nama": "Mochammad Henry Alifian", "departemen": "Rekayasa Kecerdasan Artifisial"}, {"nama": "Luna Arafatul Nikmah", "departemen": "Teknologi Kedokteran"}], "pembimbing": "Dr. Dhany Arifianto, S.T., M.Eng.", "ide_karya": "TB Vector: pemantauan akustik ruang publik yang mengklasifikasi batuk TB vs non-TB dan melacak sumber suara real-time (microphone array, DoA, inverse beamforming)", "sumber": ["https://www.its.ac.id/kemahasiswaan/its-juara-umum-ii-gemastik-18/", "https://www.its.ac.id/news/sabet-sembilan-gelar-juara-its-sukses-mendominasi-gemastik-2025/", "https://www.its.ac.id/blog/inovasi-tb-vector-membawa-tim-doalert-its-meraih-kemenangan-di-gemastik-2025/"], "status": "terverifikasi", "catatan": "Ditmawa menyebut 'sistem deteksi dini keadaan darurat berbasis AI'; artikel FTEIC merinci TB Vector."}, {"tahun": 2025, "tim": "SAS TB Sense", "divisi": "Piranti Cerdas, Sistem Benam & IoT", "medali": "emas", "anggota": [{"nama": "Luna Arafatul Nikmah", "departemen": "Teknologi Kedokteran"}, {"nama": "Charist Vincent Nathanael", "departemen": "Teknologi Kedokteran"}, {"nama": "Made Windu Pramana", "departemen": "Teknik Elektro"}], "pembimbing": "Dr. Dhany Arifianto, S.T., M.Eng.", "ide_karya": null, "sumber": ["https://www.its.ac.id/kemahasiswaan/its-juara-umum-ii-gemastik-18/", "https://www.its.ac.id/news/sabet-sembilan-gelar-juara-its-sukses-mendominasi-gemastik-2025/", "https://rri.co.id/surabaya/iptek/1951647/its-raih-sembilan-gelar-juara-di-gemastik-2025"], "status": "terverifikasi", "catatan": "Isi karya tidak ditelusuri (tim Teknologi Kedokteran, di luar fokus Babak 5). Jangan klaim topik TB."}, {"tahun": 2025, "tim": "DimdimPadidim", "divisi": "Kota Cerdas", "medali": "perak", "anggota": [{"nama": "Aryasatya Alaauddin", "departemen": "Teknologi Informasi"}, {"nama": "Dimas Andhika Diputra", "departemen": "Teknologi Informasi"}, {"nama": "Fiorenza Adelia Nalle", "departemen": "Teknologi Informasi"}], "pembimbing": "Fuad Dary Rosyadi, S.Kom., M.Kom.", "ide_karya": null, "sumber": ["https://www.its.ac.id/kemahasiswaan/its-juara-umum-ii-gemastik-18/", "https://www.its.ac.id/news/sabet-sembilan-gelar-juara-its-sukses-mendominasi-gemastik-2025/"], "status": "terverifikasi"}, {"tahun": 2025, "tim": "YONO", "divisi": "Piranti Cerdas, Sistem Benam & IoT", "medali": "perak", "anggota": [{"nama": "M. Faris Akbar", "departemen": "Teknik Biomedik"}, {"nama": "Ahmad Farhat", "departemen": "Teknik Biomedik"}, {"nama": "Katherina Agatha Fecilia", "departemen": "Teknik Biomedik"}], "pembimbing": "Muhammad Adib Syamlan, S.T., M.T.", "ide_karya": "SAFE (Smart Assistive Fail-detection Equipment): rompi pintar lansia, deteksi jatuh/rintangan/aktivitas dengan IMU, Raspberry Pi 5, GPS, kamera, aktuator getar + deep learning", "sumber": ["https://www.its.ac.id/kemahasiswaan/its-juara-umum-ii-gemastik-18/", "https://www.its.ac.id/news/sabet-sembilan-gelar-juara-its-sukses-mendominasi-gemastik-2025/", "https://www.its.ac.id/news/safe-rompi-pintar-rancangan-mahasiswa-its-untuk-lansia/"], "status": "terverifikasi", "catatan": "Artikel SAFE tidak menyebut nama tim 'YONO', tapi anggota, pembimbing, dan medali (perak Divisi IX) identik."}, {"tahun": 2025, "tim": "Timsess 417135", "divisi": "Pengembangan Perangkat Lunak", "medali": "perunggu", "anggota": [{"nama": "Muhammad Rayyaan Fatikhahur Rakhim", "departemen": "Teknik Informatika"}, {"nama": "Hilmi Fawwaz Sa'ad", "departemen": "Teknik Informatika"}, {"nama": "Dian Kusumawati", "departemen": "Teknik Informatika"}], "pembimbing": "Hadziq Fabroyir, S.Kom., Ph.D.", "ide_karya": null, "sumber": ["https://www.its.ac.id/kemahasiswaan/its-juara-umum-ii-gemastik-18/", "https://www.its.ac.id/news/sabet-sembilan-gelar-juara-its-sukses-mendominasi-gemastik-2025/"], "status": "terverifikasi", "catatan": "Ejaan di ITS News: 'Timses 417135'."}, {"tahun": 2025, "tim": "Masuk Surga", "divisi": "Piranti Cerdas, Sistem Benam & IoT", "medali": "perunggu", "anggota": [{"nama": "Nehemy Davis Suryanto", "departemen": "Teknik Biomedik"}, {"nama": "Wean Harmiwan Bontong", "departemen": "Teknik Biomedik"}, {"nama": "Andi Lisnaini Ramadhani", "departemen": "Teknik Biomedik"}], "pembimbing": "Nada Fitrieyatul Hikmah, S.T., M.T.", "ide_karya": "Hi-Me!: cermin cerdas multisensor + deep learning, skrining 8 tanda vital (termasuk estimasi tekanan darah & gula darah non-invasif) dalam 3 menit, dengan EMR berbasis web; berangkat dari tugas akhir", "sumber": ["https://www.its.ac.id/kemahasiswaan/its-juara-umum-ii-gemastik-18/", "https://www.its.ac.id/news/sabet-sembilan-gelar-juara-its-sukses-mendominasi-gemastik-2025/", "https://www.antaranews.com/berita/5349229/mahasiswa-its-rancang-cermin-cerdas-untuk-skrining-kesehatan"], "status": "terverifikasi"}, {"tahun": 2025, "tim": "HCS Infinitis Park", "divisi": "Keamanan Siber", "medali": "harapan", "anggota": [{"nama": "Paundra Pujo Darmawan", "departemen": "Teknologi Informasi"}, {"nama": "Ardhi Putra Pradana", "departemen": "Teknologi Informasi"}, {"nama": "Ahmad Idza Anafin", "departemen": "Teknologi Informasi"}], "pembimbing": "Dr.techn. Ir. Raden Venantius Hari Ginardi, M.Sc.", "ide_karya": null, "sumber": ["https://www.its.ac.id/kemahasiswaan/its-juara-umum-ii-gemastik-18/", "https://www.its.ac.id/news/sabet-sembilan-gelar-juara-its-sukses-mendominasi-gemastik-2025/"], "status": "terverifikasi"}, {"tahun": 2025, "tim": "Suka Ramen", "divisi": "Karya Tulis Ilmiah", "medali": "harapan", "anggota": [{"nama": "Almira Raisa Izzatina", "departemen": "Teknik Informatika"}, {"nama": "Ziyan Nadia Putri", "departemen": "Teknologi Kedokteran"}, {"nama": "Giovrey Ernesto Putra", "departemen": "Teknologi Kedokteran"}], "pembimbing": "dr. Putri Alief Siswanto, M.T.", "ide_karya": "Penelitian kolaborasi teknologi dan kesehatan masyarakat (judul belum ditemukan)", "sumber": ["https://www.its.ac.id/kemahasiswaan/its-juara-umum-ii-gemastik-18/", "https://www.its.ac.id/news/sabet-sembilan-gelar-juara-its-sukses-mendominasi-gemastik-2025/"], "status": "terverifikasi"}, {"tahun": 2026, "tim": "TB Fighters", "divisi": "Desain Pengalaman Pengguna", "medali": "emas", "anggota": [{"nama": "Luna Arafatul Nikmah", "departemen": "Teknologi Kedokteran"}, {"nama": "Qurrota Ainin Jayyidah Sutanto", "departemen": "Desain Komunikasi Visual"}, {"nama": "I Gusti Made Sedana Yoga", "departemen": "Sistem Informasi"}], "pembimbing": null, "ide_karya": "Rancangan antarmuka pengguna inovatif dan solutif (topik spesifik belum ada di sumber)", "sumber": ["https://www.its.ac.id/?p=73064", "https://www.pawartajatim.com/boyong-enam-gelar-juara-its-pertahankan-top-2-gemastik-2026/"], "status": "terverifikasi", "catatan": "Tim Teknologi Kedokteran; topik tidak ditelusuri (di luar fokus Babak 5). Jangan klaim topik TB."}, {"tahun": 2026, "tim": "Para Pencari Berkah", "divisi": "Piranti Cerdas, Sistem Benam & IoT", "medali": "emas", "anggota": [{"nama": "Muhammad Farid Alfaruq", "departemen": "Teknik Biomedik"}, {"nama": "Laviona Ismi Audina", "departemen": "Teknik Biomedik"}, {"nama": "Dania Wijayanti", "departemen": "Teknik Biomedik"}], "pembimbing": "Nada Fitrieyatul Hikmah, S.T., M.T.", "ide_karya": "Triago: sistem cerdas triase pasien IGD. Sensor merekam tanda vital (denyut jantung, laju napas, saturasi oksigen, tekanan darah) selama 1 menit, diklasifikasikan tingkat prioritasnya dengan hybrid deep learning (CNN-GRU) + XGBoost, lalu dikirim real-time via MQTT ke dashboard web Bed Management System untuk menentukan lokasi perawatan", "sumber": ["https://www.its.ac.id/?p=73064", "https://www.pawartajatim.com/boyong-enam-gelar-juara-its-pertahankan-top-2-gemastik-2026/", "https://www.instagram.com/p/DfwAK4yEjqZ/?img_index=3", "Rekaman presentasi final GEMASTIK XIX di YouTube, menit 02:01:34-02:06:58 (ID video belum ada di tautan)", "https://www.its.ac.id/news/wp-content/uploads/sites/2/2026/11/gemastik-3.jpeg"], "status": "terverifikasi", "catatan": "Pembimbing dari poster resmi ITS. Foto gemastik-3.jpeg menunjukkan ketiganya di depan layar 'Juara I Medali Emas - Para Pencari Berkah'. Ide karya (Triago) dari ringkasan video presentasi final yang dokumentasi CiGITS 2026"}, {"tahun": 2026, "tim": "Blank Creation", "divisi": "Pengembangan Aplikasi Permainan", "medali": "emas", "anggota": [{"nama": "Yeremia Gunawan", "departemen": "Teknik Informatika"}, {"nama": "Zidni Ammar Zadi", "departemen": "Teknik Informatika"}, {"nama": "Hasan Ahmad Ibrahim", "departemen": "Teknik Komputer"}], "pembimbing": null, "ide_karya": null, "sumber": ["https://www.its.ac.id/?p=73064", "https://www.pawartajatim.com/boyong-enam-gelar-juara-its-pertahankan-top-2-gemastik-2026/"], "status": "terverifikasi", "catatan": "Emas pertama ITS di divisi Game 'setelah beberapa tahun' (kutipan koordinator)."}, {"tahun": 2026, "tim": "JEWAN ENJOYER", "divisi": "Kota Cerdas", "medali": "perunggu", "anggota": [{"nama": "Muhammad Fatihul Qolbi Ash Shiddiqi", "departemen": "Teknologi Informasi"}, {"nama": "Zein Muhammad Hasan", "departemen": "Teknologi Informasi"}, {"nama": "Raya Ahmad Syarif", "departemen": "Teknologi Informasi"}], "pembimbing": null, "ide_karya": null, "sumber": ["https://www.its.ac.id/?p=73064", "https://www.pawartajatim.com/boyong-enam-gelar-juara-its-pertahankan-top-2-gemastik-2026/"], "status": "terverifikasi"}, {"tahun": 2026, "tim": "Bismillah Medalis", "divisi": "Piranti Cerdas, Sistem Benam & IoT", "medali": "harapan", "anggota": [{"nama": "Devi Putri Sekar Arum", "departemen": "Teknik Komputer"}, {"nama": "Athaya Khairani Adi", "departemen": "Teknik Komputer"}, {"nama": "Atika Najwa Azzahra", "departemen": "Teknik Komputer"}], "pembimbing": null, "ide_karya": null, "sumber": ["https://www.its.ac.id/?p=73064", "https://www.pawartajatim.com/boyong-enam-gelar-juara-its-pertahankan-top-2-gemastik-2026/"], "status": "terverifikasi"}, {"tahun": 2026, "tim": "TAMasStanis", "divisi": "Pengembangan Perangkat Lunak", "medali": "harapan", "anggota": [{"nama": "Tazkiya Umamah", "departemen": "Teknologi Kedokteran"}, {"nama": "Nadzifatu Chomtsa", "departemen": "Teknologi Kedokteran"}, {"nama": "Kayla Riza Putri Iriyanto", "departemen": "Rekayasa Kecerdasan Artifisial"}], "pembimbing": null, "ide_karya": null, "sumber": ["https://www.its.ac.id/?p=73064", "https://www.pawartajatim.com/boyong-enam-gelar-juara-its-pertahankan-top-2-gemastik-2026/"], "status": "terverifikasi"}], "biomedik": {"departemen": {"nama": "Departemen Teknik Biomedik ITS (FTEIC)", "berdiri": "SK Menristekdikti 102/M/Kp/III/2015, 30 Maret 2015 (sebagai Prodi); departemen sejak Januari 2017; akar bidang keahlian Elektronika Biomedik sejak 1984", "teknologi_kedokteran": "Saat ini Teknologi Kedokteran adalah DEPARTEMEN TERPISAH dari Teknik Biomedik . Halaman sejarah tbiomedik yang menyebut 'penambahan Prodi Teknologi Kedokteran (Juni 2022)' mencerminkan struktur lama.", "konflik": false, "sumber": ["https://www.its.ac.id/tbiomedik/sejarah/", "https://www.its.ac.id/kemahasiswaan/its-juara-umum-ii-gemastik-18/", "https://www.its.ac.id/?p=73064"]}, "podium_teknik_biomedik": [{"tahun": 2023, "tim": "Slumber Squad", "medali": "perak", "divisi": "IoT", "karya": "I-Sleep"}, {"tahun": 2024, "tim": "We CAN", "medali": "emas", "divisi": "KTI", "karya": "VisMoIR"}, {"tahun": 2025, "tim": "YONO", "medali": "perak", "divisi": "IoT", "karya": "SAFE"}, {"tahun": 2025, "tim": "Masuk Surga", "medali": "perunggu", "divisi": "IoT", "karya": "Hi-Me!"}, {"tahun": 2026, "tim": "Para Pencari Berkah", "medali": "emas", "divisi": "IoT", "karya": "Triago"}], "tim_dengan_mahasiswa_teknologi_kedokteran": [{"tahun": 2025, "tim": "SAS TB Sense", "medali": "emas", "divisi": "IoT"}, {"tahun": 2025, "tim": "DOAlert", "medali": "emas", "divisi": "Software", "karya": "TB Vector"}, {"tahun": 2025, "tim": "Suka Ramen", "medali": "harapan", "divisi": "KTI"}, {"tahun": 2026, "tim": "TB Fighters", "medali": "emas", "divisi": "UX"}, {"tahun": 2026, "tim": "TAMasStanis", "medali": "harapan", "divisi": "Software"}], "hitungan": {"teknik_biomedik": {"2023": "1 gelar (perak)", "2024": "1 gelar (emas)", "2025": "2 gelar (perak + perunggu IoT)", "2026": "1 gelar (emas IoT)"}, "rumpun_kesehatan": {"definisi": "tim yang beranggotakan minimal satu mahasiswa Teknik Biomedik ATAU Teknologi Kedokteran (dua departemen terpisah)", "2025": "5 dari 9 gelar ITS (2 dari 3 emas)", "2026": "3 dari 6 gelar ITS (2 dari 3 emas)"}, "catatan": "Di slide, sebut Teknik Biomedik dan Teknologi Kedokteran sebagai dua departemen; angka gabungan hanya boleh dilabeli 'rumpun kesehatan'."}, "benang_merah_tb": "DI LUAR CAKUPAN : tim yang dimotori mahasiswa Teknologi Kedokteran (SAS TB Sense, TB Fighters) tidak diangkat di Babak 5 karena bukan Teknik Biomedik. Topik TB untuk kedua tim itu TIDAK terverifikasi dan jangan ditampilkan. Satu-satunya yang terverifikasi bertema TB: DOAlert/TB Vector 2025.", "pembimbing_kunci": "Nada Fitrieyatul Hikmah, S.T., M.T. membimbing tim Teknik Biomedik peraih gelar EMPAT TAHUN BERUNTUN: Slumber Squad 2023 (perak IoT), We CAN 2024 (emas KTI), Masuk Surga 2025 (perunggu IoT), Para Pencari Berkah 2026 (emas IoT). Satu-satunya tim Teknik Biomedik peraih gelar 2023-2026 dengan pembimbing lain: YONO 2025 (Muhammad Adib Syamlan).", "tema_kesehatan_lain": "Naraya 2022 (emas KTI, SahabatCAPD untuk pasien gagal ginjal; tim Teknik Informatika); InnoVate 2025 (emas UX, RawatKasih untuk caregiver lansia); Tim 'Sehat' 2021 (perak Software, isi belum diketahui).", "sebelum_2023": "Belum ditemukan tim Teknik Biomedik peraih gelar GEMASTIK 2021-2022.", "sumber": ["https://www.its.ac.id/tbiomedik/?p=10496", "https://www.its.ac.id/tbiomedik/?p=11549", "https://kemdiktisaintek.go.id/kabar-dikti/mahasiswa-its-rancang-kasur-cerdas-pendeteksi-sleep-apnea/", "https://kemdiktisaintek.go.id/news/article/mahasiswa-its-kembangkan-aplikasi-deteksi-tanda-vital-non-kontak", "https://www.its.ac.id/news/safe-rompi-pintar-rancangan-mahasiswa-its-untuk-lansia/", "https://www.antaranews.com/berita/5349229/mahasiswa-its-rancang-cermin-cerdas-untuk-skrining-kesehatan", "https://www.its.ac.id/kemahasiswaan/its-juara-umum-ii-gemastik-18/", "https://www.its.ac.id/news/sabet-sembilan-gelar-juara-its-sukses-mendominasi-gemastik-2025/", "https://www.its.ac.id/blog/inovasi-tb-vector-membawa-tim-doalert-its-meraih-kemenangan-di-gemastik-2025/", "https://www.its.ac.id/?p=73064", "https://www.its.ac.id/tbiomedik/sejarah/"]}, "cigits_evolusi": [{"tahun": 2021, "peran": "Ketua Kontingen", "nama": "Ika Nurkhasanah, S.Kom., M.Sc.", "catatan": "28 tim ITS di final; daring.", "sumber": ["https://www.its.ac.id/news/its-sukses-rengkuh-juara-umum-gemastik-2021/"]}, {"tahun": 2022, "peran": "Koordinator CiGITS", "nama": "Irzal Ahmad Sabilla, S.Kom., M.Kom.", "catatan": "Kolaborasi industri 2 tahap: pra-final (industri memberi studi kasus) & pasca-final (rekomendasi talenta untuk magang/MBKM). Pendampingan dari pembentukan tim, proposal, karya, presentasi final, hingga kamp pelatihan. Evaluasi: pengembangan organisasi CiGITS.", "sumber": ["https://www.its.ac.id/news/?p=68056", "https://www.its.ac.id/news/tak-tergoyahkan-its-pertahankan-juara-umum-gemastik-xv/"]}, {"tahun": 2023, "peran": "Ketua Tim Kawal", "nama": "Siska Arifiani, S.Kom., M.Kom.", "catatan": "Semboyan 'ITS Bergerak Bersama untuk Juara Umum Gemastik XVI'. Workshop brainstorming; SELEKSI INTERNAL 10 tim terbaik per divisi; drawing up 2x (progres presentasi, properti, latihan tanya jawab); kick off administrasi. 17 tim final.", "sumber": ["https://www.its.ac.id/kemahasiswaan/?p=1620", "https://kemdiktisaintek.go.id/kabar-dikti/tiga-kali-berturut-turut-its-raih-juara-umum-gemastik-2023/"]}, {"tahun": 2024, "peran": "Koordinator Tim Kawal", "nama": "Yogantara S. Dharmawan, S.Kom., M.BusProcessMgt", "catatan": "8 gelar + 2 Best Paper; antusiasme mahasiswa meningkat.", "sumber": ["https://www.its.ac.id/news/membanggakan-raihan-emas-its-melonjak-pada-gemastik-xvii-2024/"]}, {"tahun": 2025, "peran": "Koordinator Gemastik ITS", "nama": "Aldinata Rizky Revanda, S.Kom., M.Kom.", "catatan": "25 tim final (terbanyak, tersebar di 11 divisi). 'Melalui CiGITS... solusi tidak hanya canggih, tetapi juga aplikatif.' Tim Kawal per divisi (mis. Tim Kawal PPL memantau progres riset).", "sumber": ["https://www.its.ac.id/news/mendominasi-its-antarkan-25-tim-mahasiswa-menuju-final-gemastik-2025/", "https://www.its.ac.id/news/sabet-sembilan-gelar-juara-its-sukses-mendominasi-gemastik-2025/", "https://www.its.ac.id/blog/inovasi-tb-vector-membawa-tim-doalert-its-meraih-kemenangan-di-gemastik-2025/"]}, {"tahun": 2026, "peran": "Koordinator Gemastik ITS", "nama": "Fuad Dary Rosyadi, S.Kom., M.Kom.", "catatan": "Tim Kawal: persiapan & coaching. CiGITS: administrasi, monitoring timeline, memastikan tiap tim dapat feedback; registrasi internal, materi infosesi, workshop, cross-evaluation. Penilaian tingkat ITS oleh dosen (Okt 2026). 24 tim final (terbanyak, bersama UI); FTEIC 23 tim. Strategi ke depan: persiapan & pembinaan lebih awal; pertahankan divisi unggulan, rebut kembali divisi andalan.", "sumber": ["https://www.its.ac.id/?p=73064", "https://www.pawartajatim.com/boyong-enam-gelar-juara-its-pertahankan-top-2-gemastik-2026/", "https://www.its.ac.id/it/?p=6913", "https://data.goodstats.id/statistic/its-dan-ui-memimpin-ini-12-kampus-penguasa-final-gemastik-2026-idisB"]}], "artikel_it_2026_ringkas": {"judul": "GEMASTIK ITS Dorong Mahasiswa untuk Juara Umum Kembali", "tanggal": "2026-10-03", "isi": "Penilaian/diskusi inovasi GEMASTIK tingkat ITS oleh dosen DTI (Ridho Rahman Hariadi, Irzal Ahmad Sabilla, Fuad Dary Rosyadi, Taufiq Choirul Amri, Gagatsatya Adiatmaja, Anas Machfudy Al Junaedi). Pesan Irzal: inovasi jangan berhenti di prototipe; jawab masalah nyata kota (data, AI, IoT, sistem terintegrasi), termasuk sektor kesehatan. Kutipan: 'Sudah waktunya kita emas kembali, merebut medali yang seharusnya milik kita bersama.'", "sumber": ["https://www.its.ac.id/it/?p=6913"]}, "aturan_2026": {"peserta": "Mahasiswa aktif S1/D terdaftar PDDIKTI sejak pendaftaran hingga pengumuman pemenang", "ukuran_tim": "maks. 3 orang (1 ketua + 2 anggota)", "kuota": "maks. 10 tim per divisi per PT di penyisihan (berdasar seleksi internal PT); maks. 3 tim per divisi per PT sebagai finalis", "larangan_emas": "Personel tim yang pernah meraih EMAS di divisi yang sama pada GEMASTIK sebelumnya tidak boleh ikut divisi itu lagi", "nama": "Nama lengkap sesuai PDDIKTI, tanpa singkatan", "karya_pernah_menang": "Boleh jika ada pengembangan minimal 50% + surat pernyataan", "kompetisi_ganda": "Jika karya sama sampai final di kompetisi lain pada saat yang sama, wajib pilih satu -> pelanggaran = diskualifikasi", "makalah_final_IV_X": "Template IEEE + uji similaritas maks. 25%", "hki_final_IV_XI": "Karya wajib sudah tercatat Hak Cipta (surat pencatatan ciptaan DJKI) -> pelanggaran = diskualifikasi", "video_profil": "Finalis wajib video profil 60 detik (YouTube)", "video_final_IV_XI": "Rekaman presentasi+demo MP4 720p maks. 10 menit, karya 100% selesai", "dokumen_pt": "Surat pengantar/delegasi + berita acara seleksi/pembinaan internal", "biaya": "Pendaftaran gratis; akomodasi/transport ditanggung PT", "penghargaan_non_medali": "Most Inspiring Team, Best Paper (Div IV-X), Best Defender/Attacker (Siber), tim terbaik regional (Pemrograman) - tidak dihitung juara umum", "ketentuan_IoT": "Karya boleh berasal dari tugas akhir/proyek akhir; satu karya per tim; belum pernah dipublikasikan komersial/non-komersial", "catatan": "Cek ulang di panduan GEMASTIK 2027 saat terbit.", "sumber": ["https://coregemastik.kemdiktisaintek.go.id/static/Panduan-GEMASTIK-2026.pdf"]}, "rubrik_2026": {"Kota Cerdas": {"penyisihan": [["Permasalahan (urgensi, lingkup, kesesuaian dimensi Kota Cerdas)", 30], ["Aspek pendukung (data riil, regulasi)", 20], ["Referensi teknologi (elemen teknologi, infrastruktur, stakeholder, SDM, kesiapan data)", 30], ["Dampak implementasi", 20]], "final": [["Presentasi kelompok + aplikasi", 30], ["Keunikan (kearifan lokal)", 20], ["Potensi manfaat", 30], ["Fungsi dan fitur", 20]]}, "Piranti Cerdas, Sistem Benam & IoT": {"penyisihan": [["Kreativitas (urgensi masalah, kebaruan/state of the art, tingkat kecerdasan/IoT)", 30], ["Penulisan proposal", 30], ["Potensi kegunaan bagi masyarakat", 20], ["Kemungkinan proposal dapat diselesaikan", 20]], "final": [["Kecerdasan piranti", 20], ["Kompleksitas, problem solving, fungsionalitas", 20], ["Desain/model dan implementasi", 20], ["Efektivitas, efisiensi, biaya, adaptabilitas", 20], ["Presentasi dan demo", 20]]}, "Desain Pengalaman Pengguna": {"penyisihan": [["Identifikasi permasalahan (urgensi, justifikasi data, kaitan tema & SDG)", 20], ["Inovasi desain", 30], ["Metode desain (riset pengguna, prinsip UX, AI sesuai kaidah UCD)", 30], ["Komunikasi (proposal, poster, video)", 20]], "final": [["Laporan akhir", 40], ["Prototipe", 30], ["Presentasi dan tanya jawab", 30]]}, "Karya Tulis Ilmiah": {"penyisihan": [["Judul", 5], ["Abstrak", 10], ["Pendahuluan", 10], ["Tujuan penelitian", 5], ["Metode yang diusulkan", 25], ["Hasil dan pembahasan", 30], ["Kesimpulan dan saran", 10], ["Daftar referensi", 5]], "final": [["Penulisan karya ilmiah", 20], ["Kreativitas dan inovasi", 50], ["Presentasi dan diskusi", 30]]}, "Pengembangan Perangkat Lunak": {"penyisihan": [["Aspek inovasi", 20], ["Dampak & sustainability", 20], ["Desain antarmuka, usability, UX", 20], ["Proses pengembangan (metodologi)", 20], ["Kesesuaian ide dengan perangkat lunak", 10], ["Urgensi masalah", 10]], "final": [["Presentasi & demo (10 menit)", 45], ["Pertanyaan & tantangan juri", 45], ["Nilai babak penyisihan", 10]]}, "Penambangan Data": {"penyisihan": [["Keaslian (uji plagiarisme)", 20], ["Kebaruan dataset atau metode", 20], ["Manfaat", 20], ["Kejelasan tulisan", 20], ["Kelengkapan laporan", 20]], "final": [["Nilai babak penyisihan", 20], ["Skor kinerja (leaderboard)", 30], ["Ketepatan metode", 25], ["Kejelasan & kelengkapan presentasi", 25]]}, "_sumber": ["https://coregemastik.kemdiktisaintek.go.id/static/Panduan-GEMASTIK-2026.pdf"], "_catatan": "Bobot dalam persen. Kota Cerdas: Permasalahan + Dampak = 50% nilai penyisihan."}, "timeline_2026": [{"kegiatan": "Pendaftaran institusi & tim", "tanggal": "27 Juli - 17 Agustus 2026", "catatan": "Panduan PDF menulis s.d. 14 Agustus; situs resmi 17 Agustus (diperpanjang)."}, {"kegiatan": "Pemanasan Keamanan Siber", "tanggal": "19 Agustus 2026"}, {"kegiatan": "Penyisihan Keamanan Siber", "tanggal": "23 Agustus 2026 (write-up s.d. 24 Agustus 10.00 WIB)"}, {"kegiatan": "Pemanasan Pemrograman", "tanggal": "23 Agustus 2026"}, {"kegiatan": "Penyisihan Pemrograman", "tanggal": "30 Agustus 2026"}, {"kegiatan": "Masa penjurian penyisihan Divisi III-XI (proposal)", "tanggal": "19 Agustus - 2 September 2026 (batas unggah 2 September 23.59 WIB)"}, {"kegiatan": "Pengumuman finalis", "tanggal": "1-7 September 2026 (minggu pertama September)"}, {"kegiatan": "Daftar ulang finalis + unggah dokumen final", "tanggal": "26-30 Oktober 2026"}, {"kegiatan": "Technical meeting finalis II-XI", "tanggal": "10 November 2026"}, {"kegiatan": "Upacara pembukaan", "tanggal": "11 November 2026"}, {"kegiatan": "Presentasi/demo Divisi IV-XI", "tanggal": "11-12 November 2026"}, {"kegiatan": "Upacara penutupan & pengumuman juara", "tanggal": "13 November 2026 malam"}], "timeline_sumber": ["https://gemastik.kemdiktisaintek.go.id/landing/jadwal", "https://coregemastik.kemdiktisaintek.go.id/static/Panduan-GEMASTIK-2026.pdf"], "finalis_2026_per_pt": {"data": [{"pt": "ITS", "finalis": 24}, {"pt": "UI", "finalis": 24}, {"pt": "BINUS", "finalis": 18}, {"pt": "Universitas Telkom", "finalis": 18}, {"pt": "ITB", "finalis": 16}, {"pt": "UGM", "finalis": 12}, {"pt": "UB", "finalis": 10}, {"pt": "UPI", "finalis": 8}, {"pt": "Polban", "finalis": 4}, {"pt": "Universitas Bengkulu", "finalis": 4}], "sumber": ["https://data.goodstats.id/statistic/its-dan-ui-memimpin-ini-12-kampus-penguasa-final-gemastik-2026-idisB"], "catatan": "GoodStats (media data) mengutip rilis Belmawa; UI 24 dikonfirmasi rm.id/viva. Undip & Unair disebut 'setara' Polban (diduga 4) - tidak dimasukkan."}, "tim_terdaftar_2026_per_pt": {"BINUS": 115, "Universitas Telkom": 98, "ITS": 96, "UI": 91, "UPI": 79, "ITB": 71, "UGM": 69, "_sumber": ["https://gemastik.kemdiktisaintek.go.id/landing/statistik"], "_catatan": "Kolom 'Total' tabel PT terverifikasi di halaman statistik resmi (jumlah seluruh baris 2.561, bukan 3.367; definisinya kemungkinan tim yang terverifikasi). ITS: 24 finalis dari 96 tim (~25%) vs nasional 6,53%."}, "info_2027": {"status": "belum_ada_info_resmi", "catatan": "Per 4 Des 2026 belum ditemukan pengumuman tuan rumah/jadwal GEMASTIK XX 2027. Pola 2024-2026: pendaftaran akhir Juli-Agustus, pengumuman finalis awal September, final Sept-Nov.", "sumber": []}, "divisi_detail": [{"no": "I", "nama": "Pemrograman", "inti": "Memecahkan soal komputasi dengan algoritma efisien (C, C++, atau Java).", "penyisihan": "Tes daring 3 jam, 5-12 soal.", "final": "Live coding luring maks. 5 jam, 8-18 soal.", "dinilai": "Jawaban benar dalam batas waktu/memori, jumlah soal, waktu submit.", "kunci": "Jumlah soal benar dan kecepatan submit"}, {"no": "II", "nama": "Keamanan Siber", "inti": "Menemukan dan menutup celah keamanan sistem/jaringan (Capture the Flag).", "penyisihan": "CTF daring + write-up.", "final": "Attack-defense luring + presentasi write-up.", "dinilai": "Skor scoreboard, kecepatan menemukan celah, pertahanan sistem, write-up.", "kunci": "Skor attack-defense di scoreboard dan kualitas write-up"}, {"no": "III", "nama": "Penambangan Data", "inti": "Membangun model machine learning dari data (tabel, gambar, video, teks).", "penyisihan": "Makalah/technical report ide riset.", "final": "Luring: 5 jam membangun model dari dataset kejutan, lalu presentasi.", "dinilai": "Keaslian, kebaruan, performa model (leaderboard), metode, presentasi.", "kunci": "Final: performa model di leaderboard (30%)"}, {"no": "IV", "nama": "Desain Pengalaman Pengguna", "inti": "Merancang UI/UX produk digital berbasis SDGs yang mudah dipakai.", "penyisihan": "Proposal, poster, video konsep.", "final": "Laporan akhir, prototipe, presentasi.", "dinilai": "Urgensi masalah, inovasi desain, metode riset/pengujian, prototipe.", "kunci": "Penyisihan: inovasi dan metode desain (masing-masing 30%); final: laporan akhir (40%)"}, {"no": "V", "nama": "Animasi", "inti": "Animasi 2D/3D 3-5 menit bertema kearifan lokal/identitas nasional.", "penyisihan": "Video animasi utuh, teaser, pitch bible.", "final": "Karya yang disempurnakan + presentasi.", "dinilai": "Ide, konsistensi tema, teknik, nilai artistik dan pesan.", "kunci": "Penyisihan: ide/konsep/keaslian (30%)"}, {"no": "VI", "nama": "Kota Cerdas", "inti": "Solusi digital untuk masalah layanan/manajemen perkotaan.", "penyisihan": "Proposal + video rancangan aplikasi.", "final": "Laporan akhir + presentasi.", "dinilai": "Urgensi masalah, referensi teknologi, dampak, keunikan, fitur.", "kunci": "Penyisihan: permasalahan (30%) dan referensi teknologi (30%)"}, {"no": "VII", "nama": "Karya Tulis Ilmiah", "inti": "Gagasan/riset TIK yang ditulis sebagai artikel ilmiah format IEEE.", "penyisihan": "Naskah artikel lengkap.", "final": "Presentasi dan tanya jawab.", "dinilai": "Sistematika, kebaruan, validasi eksperimen, pemaparan.", "kunci": "Penyisihan: hasil dan pembahasan (30%) + metode (25%); final: kreativitas dan inovasi (50%)"}, {"no": "VIII", "nama": "Pengembangan Perangkat Lunak", "inti": "Software inovatif yang langsung bisa dipakai masyarakat.", "penyisihan": "Proposal, video demo progres 50%, dokumentasi, executable.", "final": "Laporan akhir, video 100%, demo di depan juri.", "dinilai": "Inovasi, kemudahan pakai, dampak, metodologi pengembangan.", "kunci": "Final: presentasi-demo (45%) dan tantangan juri (45%)"}, {"no": "IX", "nama": "Piranti Cerdas, Sistem Benam & IoT", "inti": "Alat fisik yang memadukan AI, sistem benam, dan IoT.", "penyisihan": "Proposal (progres min. 50%) + video demo maks. 3 menit.", "final": "Laporan akhir (progres 100%), alat final, presentasi.", "dinilai": "Kecerdasan perangkat, kompleksitas, desain perangkat keras, fungsi, efektivitas.", "kunci": "Penyisihan: kreativitas (30%) dan proposal (30%); final: lima aspek seimbang, termasuk kecerdasan piranti"}, {"no": "X", "nama": "Pengembangan Aplikasi Permainan", "inti": "Game edukatif yang mendukung target SDGs.", "penyisihan": "Proposal, game yang sudah bisa dimainkan, video demo maks. 3 menit.", "final": "Laporan akhir, game final, demo dan tanya jawab.", "dinilai": "Unsur edukasi, kebaruan mekanik, gameplay, estetika.", "kunci": "Lima aspek seimbang (20%): edukasi, kreativitas mekanik, estetika, gameplay"}, {"no": "XI", "nama": "Pengembangan Bisnis TIK", "inti": "Model bisnis startup TIK, dari ide sampai MVP.", "penyisihan": "Pitch deck + video MVP tervalidasi.", "final": "Video MVP final + live pitching.", "dinilai": "Masalah pasar, solusi, strategi monetisasi, traksi, pitch deck.", "kunci": "Penyisihan: masalah bisnis, pasar, pitch deck (masing-masing 20%); final: pasar, strategi, traksi (masing-masing 20%)"}], "divisi_detail_sumber": ["Deck Sosialisasi CiGITS 2026 'Gemastik 2026: Rebut Kembali Samyakba Padesa Widya' ", "https://coregemastik.kemdiktisaintek.go.id/static/Panduan-GEMASTIK-2026.pdf"], "divisi_detail_catatan": "Deck CiGITS menyebut final Animasi, Game, dan Bisnis TIK 'luring'; Panduan resmi 2026 menyebut final Divisi IV-XI daring penuh. Slide memakai Panduan resmi.", "cigits_2026": {"timeline_estimasi": [["Pendaftaran internal CiGITS", "18 Mei - 5 Juni 2026"], ["Sosialisasi CiGITS", "26 Mei 2026"], ["Sharing session & workshop", "22 Juni - 3 Juli 2026"], ["Cross Evaluation 1", "6 - 10 Juli 2026"], ["Cross Evaluation 2", "20 - 24 Juli 2026"], ["Delegasi 10 tim terbaik per divisi", "10 Agustus 2026"]], "dosen_kawal": {"Pemrograman": ["Aldinata Rizky Revanda"], "Keamanan Siber": ["Izzat Aulia Akbar"], "Penambangan Data": ["Muhammad 'Arif Faizin"], "Desain Pengalaman Pengguna": ["Yogantara Setya Dharmawan", "Rahmatsyam Lakoro"], "Animasi": ["Didit Prasetyo", "Nugrahardi Ramadhani"], "Kota Cerdas": ["Gagatsatya Adiatmaja", "Irzal Ahmad Sabilla"], "Karya Tulis Ilmiah": ["Ahmad Sirojuddin"], "Pengembangan Perangkat Lunak": ["Hafara Firdausi", "Muhammad Alfian"], "Piranti Cerdas, Sistem Benam & IoT": ["Muhammad Adib Syamlan", "Nada Fitrieyatul Hikmah"], "Pengembangan Aplikasi Permainan": ["Arta Kusuma Hernanda", "Didit Prasetyo"], "Pengembangan Bisnis TIK": ["Rizal Risnanda Hutama", "Rahmatika Jagad Pramundito"]}, "kanal": "linktr.ee/cigits · Instagram cigits26", "sumber": ["Deck Sosialisasi CiGITS 2026 'Gemastik 2026: Rebut Kembali Samyakba Padesa Widya' "], "apa": {"nama": "Clinic GEMASTIK ITS (CiGITS)", "di_bawah": "Direktorat Kemahasiswaan (Ditmawa) ITS", "struktur": ["Ditmawa", "Tim CiGITS 2026", "Tim Penasehat", "Tim Dosen Koordinator → Tim Dosen Kawal", "Tim Mahasiswa → BEM dan HIMA"], "tugas": ["Membantu koordinasi lomba GEMASTIK secara komunal se-ITS", "Memfasilitasi kebutuhan peserta, seperti administrasi dan persuratan", "Membimbing dan mengawal ide peserta dari babak penyisihan hingga final"], "slogan": "Be a History Maker", "pengikut_ig": "2.391 (4 Des 2026)", "sumber": ["Deck Sosialisasi CiGITS 2026 'Gemastik 2026: Rebut Kembali Samyakba Padesa Widya' ", "Instagram @cigits26 (caption postingan 11 Mei, 20 Mei, 24 Mei, 5 Jun, 25 Sep 2026; bio akun)"]}, "alur_8_tahap": ["Siapkan karya terbaik", "Daftarkan tim ke CiGITS", "Ikuti workshop dan cross evaluation", "Seleksi 10 tim perwakilan per divisi", "Siapkan administrasi (surat pengantar, dokumen registrasi)", "Babak penyisihan nasional", "Babak final", "Raih kemenangan untuk ITS"], "cross_evaluation": {"CE1": {"div_I_III": "Latihan soal dan pemanasan", "div_IV_XI": "Draf proposal (latar belakang, tujuan, manfaat, metode) untuk mematangkan ide"}, "CE2": {"div_I_III": "Latihan soal dan pemanasan", "div_IV_XI": "Proposal lengkap siap kumpul; cek kelengkapan proposal"}}, "dosen_kawal_peran": ["Membantu promosi dan memotivasi mahasiswa", "Membimbing dari penyisihan hingga final", "Jika tim belum punya dosen pembimbing, dosen kawal dialokasikan menjadi pembimbing"], "realisasi": [{"kegiatan": "CiGITS 2026 diumumkan", "tanggal": "11 Mei 2026", "sumber": "Instagram @cigits26 (caption postingan 11 Mei, 20 Mei, 24 Mei, 5 Jun, 25 Sep 2026; bio akun)"}, {"kegiatan": "Timeline CiGITS dirilis", "tanggal": "14 Mei 2026", "sumber": "Instagram @cigits26 (caption postingan 11 Mei, 20 Mei, 24 Mei, 5 Jun, 25 Sep 2026; bio akun)"}, {"kegiatan": "Pendaftaran seleksi internal", "rencana": "18 Mei - 5 Juni 2026", "realisasi": "18 Mei - 21 Juni 2026 (diperpanjang)", "sumber": "Instagram @cigits26 (caption postingan 11 Mei, 20 Mei, 24 Mei, 5 Jun, 25 Sep 2026; bio akun)"}, {"kegiatan": "Sosialisasi GEMASTIK ITS 2026 (Zoom)", "rencana": "26 Mei 2026", "realisasi": "Selasa, 26 Mei 2026, 12.30", "sumber": "Instagram @cigits26 (caption postingan 11 Mei, 20 Mei, 24 Mei, 5 Jun, 25 Sep 2026; bio akun)"}, {"kegiatan": "Pengumuman finalis nasional", "rencana": "minggu pertama September 2026", "realisasi": "daftar dirilis Belmawa sebelum 22 Sep 2026; ucapan CiGITS 25 Sep 2026", "sumber": "Instagram @cigits26 (caption postingan 11 Mei, 20 Mei, 24 Mei, 5 Jun, 25 Sep 2026; bio akun); https://data.goodstats.id/statistic/its-dan-ui-memimpin-ini-12-kampus-penguasa-final-gemastik-2026-idisB"}, {"kegiatan": "Penilaian/diskusi karya tingkat ITS oleh dosen DTI", "realisasi": "artikel 3 Okt 2026", "sumber": "https://www.its.ac.id/it/?p=6913"}, {"kegiatan": "Pelepasan kontingen GEMASTIK XIX", "realisasi": "Kamis, 29 Oktober 2026, Hall Lt. 11 Tower 2 ITS", "sumber": "Folder foto CiGITS 2026 : spanduk 'Pelepasan Kontingen GEMASTIK XIX, Kamis 29 Oktober 2026, Hall Lt. 11 Tower 2 ITS'"}], "dosen_koordinator": {"Pemrograman": "Aldinata Rizky Revanda", "Keamanan Siber": "Izzat Aulia Akbar", "Penambangan Data": "Muhammad 'Arif Faizin", "Desain Pengalaman Pengguna": "Yogantara Setya Dharmawan", "Animasi": "Didit Prasetyo", "Kota Cerdas": "Gagatsatya Adiatmaja", "Karya Tulis Ilmiah": "Ahmad Sirojuddin", "Pengembangan Perangkat Lunak": "Muhammad Alfian", "Piranti Cerdas, Sistem Benam & IoT": "Muhammad Adib Syamlan", "Pengembangan Aplikasi Permainan": "Arta Kusuma Hernanda", "Pengembangan Bisnis TIK": "Rahmatika Jagad Pramundito", "_sumber": ["Deck Sosialisasi CiGITS 2026 'Gemastik 2026: Rebut Kembali Samyakba Padesa Widya' ", "CiGITS 2026"]}, "bimbingan_intensif": {"rentang": "27 September - 25 Oktober 2026", "tahap": [{"nama": "Drawing Up 1", "tanggal": "30 Sep - 9 Okt", "mode": "Online / offline", "isi": ["Div I-III: latihan soal", "Div IV-XI: simulasi presentasi dengan dosen kawal divisi (mirip CE2); konten presentasi sudah >80%"]}, {"nama": "Bimbingan intensif", "tanggal": "30 Sep - 16 Okt", "mode": "Optimasi", "isi": ["Optimasi konten presentasi dan berkas", "Bersama pembimbing, dosen kawal, dan finalis tahun lalu", "10 Okt: pengurusan HKI komunal", "Mulai rekam video presentasi; Div XI rekam video MVP"]}, {"nama": "Drawing Up 2", "tanggal": "17-18 Okt", "mode": "Offline (semi-camp)", "isi": ["Div I-III: video profil tim", "Div IV-XI: simulasi final; konten 100%, video presentasi final, simulasi tanya jawab"]}, {"nama": "Fiksasi berkas", "tanggal": "19-25 Okt", "mode": "Persiapan submission", "isi": ["Video profil", "Makalah + uji similaritas", "HKI", "File presentasi", "Laporan akhir"]}], "sumber": ["Timeline Bimbingan Intensif dan notulensi rapat CiGITS 2026 "]}, "menuju_final": [{"tanggal": "Sabtu, 24 Okt", "kegiatan": "Drawing Up 3: simulasi final", "isi": "Video presentasi 90-100% jadi; dosen kawal menjadi juri; per tim 10 menit video + 20 menit tanya jawab"}, {"tanggal": "26-30 Okt", "kegiatan": "Submission final nasional", "isi": "Daftar ulang dan unggah dokumen final"}, {"tanggal": "Kamis, 29 Okt", "kegiatan": "Finalisasi submission, pelepasan kontingen, sarasehan juri nasional", "isi": "QC berkas pagi hari; pelepasan oleh Rektor; talkshow motivasi bersama juri nasional"}, {"tanggal": "Senin, 9 Nov", "kegiatan": "Simulasi tanya jawab Div IV-XI; Div I-III berangkat ke BINUS", "isi": "Tower 2 ITS, satu ruang per divisi, juri dosen kawal"}, {"tanggal": "Selasa, 10 Nov", "kegiatan": "Technical meeting finalis", "isi": "Div IV-XI via Zoom"}, {"tanggal": "11-12 Nov", "kegiatan": "Lomba dan presentasi final", "isi": "Div I-III luring di BINUS; Div IV-XI daring"}, {"tanggal": "Jumat, 13 Nov", "kegiatan": "Pengumuman juara", "isi": "ITS Juara Umum II"}], "menuju_final_sumber": ["Timeline Bimbingan Intensif dan notulensi rapat CiGITS 2026 ", "https://gemastik.kemdiktisaintek.go.id/landing/jadwal"]}, "motivasi_berkarya": {"judul": "Motivasi Berkarya: Road to GEMASTIK 2025", "pembicara": "Nisfu Asrul Sani, S.Kom., M.Sc.", "acara": "Workshop Gelatik CiGITS, 7 Juli 2025", "sumber": "SharePoint Ditmawa ITS: .../Masterlink Cigits 2023-2025/2025/Workshop Gelatik 2025/20250707-Motivasi Berkarya Gemastik.pdf (dibaca 4 Des 2026)", "realita": ["ITS punya tradisi prestasi di GEMASTIK", "Banyak mahasiswa kesulitan mencari dan menentukan ide", "Belum tahu cara mengubah masalah menjadi solusi teknologi yang bisa dikompetisikan"], "kenapa_gemastik": [["Tempat berkembang", "mengasah kemampuan dan belajar teknologi secara nyata"], ["Bangun portofolio", "karya diakui nasional, bukti kompetensi nyata"], ["Tunjukkan kemampuan", "membuat solusi yang punya dampak"], ["Perluas jaringan", "teman seperjuangan dari kampus lain, calon rekan kerja"]], "temukan_ide": "Stop cari ilham instan: ide terbaik sering muncul dari masalah sehari-hari. Ide yang kuat punya akar dari pengamatan nyata dan kepedulian pada masalah orang lain.", "peka": [["Pengamatan", "Apa yang sering bikin kamu atau orang lain kesal? Proses apa yang ribet atau tidak efisien?"], ["Empati", "Dengar keluhan orang lain. Posisikan diri sebagai mereka. Apa kesulitan mereka?"], ["Konteks", "Ikuti isu saat ini (pangan, energi, kesehatan mental, lingkungan). Cocokkan dengan divisi GEMASTIK."], ["Analisis", "Lihat karya juara sebelumnya. Cari celahnya: bisa lebih baik, lebih tajam, sasaran berbeda?"]], "tabel_gagasan": {"kolom": ["Masalah", "Akar penyebab", "Siapa terdampak", "Solusi teknologi", "Divisi GEMASTIK"], "contoh": ["Sulit cari parkir saat jam sibuk", "Info parkir tidak real-time, lahan terbatas", "Mahasiswa, dosen", "Aplikasi + sensor IoT di tiap slot", "Smart City / Smart Device"], "teknik": "brainstorming, design thinking"}, "rubik": [["R", "Riil", "Masalahnya nyata, bukan asumsi; bisa dilihat, dirasakan, divalidasi"], ["U", "Unik", "Apa yang bikin solusimu beda: pendekatan, target pengguna, teknologi"], ["B", "Berdampak", "Seberapa besar manfaatnya: efisiensi, hemat biaya, membantu hidup orang"], ["I", "Inovatif", "Membawa sesuatu yang baru: cara, fitur, atau pendekatan baru"], ["K", "Kompleks", "Tidak terlalu simpel, menantang, tapi masuk akal untuk dikerjakan"]], "skor": ["Beri skor 1-5 untuk tiap aspek, total maks. 25", "21-25: siap dikembangkan", "16-20: bagus, masih bisa dipertajam", "10-15: perlu perbaikan mendalam", "<10: coba ide lain atau sudut pandang baru"], "justifikasi": [["Kenapa ide ini harus ada?", "Apa dampaknya jika tidak diselesaikan? Siapa yang dirugikan? Apakah berulang, meluas, atau mendesak?"], ["Kenapa memilih teknologi atau metode itu?", "Tepat guna, terjangkau, dan tim punya atau bisa belajar skill-nya?"], ["Kenapa selama ini belum ada?", "Dulu teknologinya belum matang atau mahal, isu baru disadari, solusi lama hanya melihat satu sisi?"]], "strategi_podium": [["Pahami medan perang", "Baca panduan GEMASTIK secara detail: kriteria penilaian, aturan teknis, fokus tiap divisi"], ["Bentuk tim impian", "Kombinasi skill teknis, desain, komunikasi; saling melengkapi"], ["Mulai dari hal kecil", "Jangan tunggu sempurna; buat prototipe awal untuk menguji konsep"], ["Presentasi adalah kunci", "Latih menyampaikan ide dengan jelas, singkat, meyakinkan; pitching bisa jadi pembeda"], ["Manfaatkan ekosistem", "Libatkan dosen pembimbing, alumni, komunitas seperti CiGITS"]], "alur": ["Identifikasi masalah (PEKA)", "Susun tabel ide awal", "Self-assessment RUBIK", "Uji justifikasi (3 pertanyaan)", "Refleksi dan iterasi, lalu pitching ke tim dan dosen pembimbing"]}, "timeline_panduan_2026": {"pendaftaran": "27 Juli - 14 Agustus 2026", "pengumuman_finalis": "Minggu pertama September 2026", "daftar_ulang": "26-30 Oktober 2026", "final": "10-13 November 2026", "baris": [{"divisi": "I Pemrograman", "pemanasan": "23 Agu 2026, 13.00-15.00", "penyisihan": "30 Agu 2026, 09.00-12.00"}, {"divisi": "II Keamanan Siber", "pemanasan": "15 Agu 2026, 09.00-22.00", "penyisihan": "23 Agu 2026; penilaian write-up 24-30 Agu"}, {"divisi": "III-XI (Penambangan Data s.d. Bisnis TIK)", "pemanasan": "Unggah proposal 27 Jul - 14 Agu 2026", "penyisihan": "Masa penjurian 15 Agu - 2 Sep 2026"}], "catatan": "Sesuai Panduan GEMASTIK 2026 (Bab II.H). Situs resmi kemudian memperpanjang pendaftaran sampai 17 Agustus 2026.", "sumber": ["https://coregemastik.kemdiktisaintek.go.id/static/Panduan-GEMASTIK-2026.pdf", "https://gemastik.kemdiktisaintek.go.id/landing/jadwal"]}}</script>
+<script type="application/json" id="credits-data">{"aturan": "Hanya foto dari situs resmi kampus/kementerian; tampilkan kredit kecil di slide.", "foto": [{"file": "2026-gemastik-1.jpg", "ukuran": "1280x853", "url_asal": "https://www.its.ac.id/news/wp-content/uploads/sites/2/2026/11/gemastik-1.jpeg", "halaman_sumber": "(diberikan pengguna; ITS News Nov 2026)", "keterangan": "(perlu dicek isinya)", "kredit": "Foto: Humas ITS", "isi_foto": "Kontingen ITS di panggung GEMASTIK XIX, BINUS (dilihat dari isi foto)"}, {"file": "2026-gemastik-3.jpg", "ukuran": "1280x853", "url_asal": "https://www.its.ac.id/news/wp-content/uploads/sites/2/2026/11/gemastik-3.jpeg", "halaman_sumber": "(diberikan pengguna; ITS News Nov 2026)", "keterangan": "(perlu dicek isinya)", "kredit": "Foto: Humas ITS", "isi_foto": "Tim Para Pencari Berkah (Teknik Biomedik) di depan layar 'Divisi IX - Juara I Medali Emas - Para Pencari Berkah' (TERKONFIRMASI dari isi layar + poster)"}, {"file": "2025-iot-sapu-bersih.jpg", "ukuran": "1600x899", "url_asal": "https://www.its.ac.id/news/wp-content/uploads/sites/2/2025/11/Ketiga-tim-ITS-yang-berhasil-menyapu-bersih-medali-juara-pada-Divisi-9-Piranti-Cerdas-Sistem-Benam-Internet-of-Things-IoT-di-Gemastik-XVIII-2025.jpg", "halaman_sumber": "https://www.its.ac.id/news/sabet-sembilan-gelar-juara-its-sukses-mendominasi-gemastik-2025/", "keterangan": "Tiga tim ITS sapu bersih Divisi IoT GEMASTIK XVIII 2025", "kredit": "Foto: Humas ITS", "isi_foto": "Layar podium Divisi IX 2025: SAS TB Sense, YONO, Masuk Surga"}, {"file": "2025-safe-yono.jpg", "ukuran": "1600x900", "url_asal": "https://www.its.ac.id/news/wp-content/uploads/sites/2/2025/12/SAFE-rompi-pintar-untuk-lansia-karya-inovatif-tim-mahasiswa-Departemen-Teknik-Biomedik-ITS-saat-dipamerkan-di-Tennovex-ITS-2025.jpeg", "halaman_sumber": "https://www.its.ac.id/news/safe-rompi-pintar-rancangan-mahasiswa-its-untuk-lansia/", "keterangan": "SAFE, rompi pintar lansia (tim YONO, Teknik Biomedik)", "kredit": "Foto: Humas ITS"}, {"file": "2024-wecan.jpg", "ukuran": "1280x654", "url_asal": "https://www.its.ac.id/news/wp-content/uploads/sites/2/2024/10/WhatsApp-Image-2024-10-16-at-14.31.44.jpeg", "halaman_sumber": "https://kemdiktisaintek.go.id/news/article/mahasiswa-its-kembangkan-aplikasi-deteksi-tanda-vital-non-kontak", "keterangan": "Tim We CAN (Teknik Biomedik) juara 1 KTI GEMASTIK XVII 2024", "kredit": "Foto: Humas ITS", "isi_foto": "Tangkapan layar GUI VisMoIR (citra termal wajah)"}, {"file": "2023-slumber-tbiomedik.jpg", "ukuran": "1024x1280", "url_asal": "https://www.its.ac.id/tbiomedik/wp-content/uploads/sites/29/2023/09/Juara-2-Gemastik-XVI.jpg", "halaman_sumber": "https://www.its.ac.id/tbiomedik/?p=10496", "keterangan": "Mahasiswa Teknik Biomedik juara 2 IoT GEMASTIK 2023", "kredit": "Foto: Departemen Teknik Biomedik ITS", "isi_foto": "Poster ucapan HIMA/departemen: Juara II Divisi IX, Tim Slumber Squad (format potret)"}, {"file": "2023-juara-umum-2.jpg", "ukuran": "1600x1067", "url_asal": "https://www.its.ac.id/news/wp-content/uploads/sites/2/2023/09/WhatsApp-Image-2023-09-16-at-11.42.13-AM.jpeg", "halaman_sumber": "https://kemdiktisaintek.go.id/kabar-dikti/tiga-kali-berturut-turut-its-raih-juara-umum-gemastik-2023/", "keterangan": "(penyerahan piala bergilir / foto kontingen 2023)", "kredit": "Foto: Humas ITS", "isi_foto": "Tim ITS memegang plakat 'Juara Umum GEMASTIK XVI'"}, {"file": "2022-piala-penyerahan.jpg", "ukuran": "1278x719", "url_asal": "https://www.its.ac.id/news/wp-content/uploads/sites/2/2022/11/WhatsApp-Image-2022-11-24-at-20.44.37.jpeg", "halaman_sumber": "https://www.its.ac.id/news/tak-tergoyahkan-its-pertahankan-juara-umum-gemastik-xv/", "keterangan": "Penyerahan piala Samakbya Padhesa Widya kepada ITS, Juara Umum GEMASTIK XV 2022", "kredit": "Foto: Humas ITS", "isi_foto": "PIALA diangkat: penyerahan piala kepada ITS, Juara Umum GEMASTIK XV 2022"}, {"file": "2026-pelepasan-siluet.jpg", "url_asal": "Dokumentasi CiGITS 2026", "halaman_sumber": "Dokumentasi CiGITS 2026", "keterangan": "Siluet peserta di Pelepasan Kontingen GEMASTIK XIX, 29 Okt 2026, Hall Lt. 11 Tower 2 ITS", "kredit": "Foto: CiGITS 2026"}, {"file": "2026-pelepasan-kontingen.jpg", "url_asal": "Dokumentasi CiGITS 2026", "halaman_sumber": "Dokumentasi CiGITS 2026", "keterangan": "Foto bersama Pelepasan Kontingen GEMASTIK XIX, 29 Okt 2026", "kredit": "Foto: CiGITS 2026"}, {"file": "biomedik-dosen-mahasiswa.jpg", "url_asal": null, "halaman_sumber": "Dokumentasi CiGITS 2026", "keterangan": "Nada Fitrieyatul Hikmah (kiri) dan Muhammad Adib Syamlan (kedua dari kiri), dosen Teknik Biomedik, bersama mahasiswa", "kredit": "Foto: CiGITS 2026"}, {"file": "2026-pelepasan-siluet-2.jpg", "url_asal": "Dokumentasi CiGITS 2026", "halaman_sumber": "Dokumentasi CiGITS 2026", "keterangan": "Siluet peserta, Pelepasan Kontingen GEMASTIK XIX, 29 Okt 2026", "kredit": "Foto: CiGITS 2026"}, {"file": "jadwal-panduan-2026.jpg", "url_asal": null, "keterangan": "Tangkapan layar tabel Timeline Gemastik XIX/2026, Panduan GEMASTIK 2026 Bab II.H ", "kredit": "Sumber: Panduan GEMASTIK 2026"}, {"file": "2025-tim-juara.jpg", "url_asal": "https://www.its.ac.id/news/wp-content/uploads/sites/2/2025/11/Tim-tim-ITS-yang-berhasil-menjuarai-Gemastik-XVII-2025-pada-acara-penutupan-yang-bertempat-di-Telkom-University-Bandung.jpg", "halaman_sumber": "https://www.its.ac.id/news/sabet-sembilan-gelar-juara-its-sukses-mendominasi-gemastik-2025/", "keterangan": "Tim-tim ITS peraih gelar GEMASTIK XVIII 2025, Telkom University", "kredit": "Foto: Humas ITS"}], "maskot": {"folder": "assets/maskot/", "kredit": "Maskot: CiGITS 2026", "sumber": "Deck Sosialisasi CiGITS 2026 , ppt/media"}}</script>
+
+<script>
+/* =====================================================================
+   DATA & HELPER
+   ===================================================================== */
+const D = JSON.parse(document.getElementById('gemastik-data').textContent);
+const CR = JSON.parse(document.getElementById('credits-data').textContent);
+const BABAK = {1:'Pengertian dan tujuan GEMASTIK',2:'Bidang lomba GEMASTIK',3:'Pengalaman dan studi kasus',4:'Tahapan seleksi dan jadwal',5:'Tips dan trik GEMASTIK 2027'};  // mengikuti 6 konten utama TOR
+const YEARS = [2021,2022,2023,2024,2025,2026];
+const yr = t => D.its_per_tahun.find(y => y.tahun === t);
+const tims = t => D.tim_its.filter(x => x.tahun === t);
+const team = name => D.tim_its.find(x => x.tim === name);
+const DIV = no => D.divisi_detail.find(d => d.no === no);
+const REG = D.tentang.pendaftar_per_divisi_2026;
+const fmt = (n, dec=0) => Number(n).toLocaleString('id-ID', {minimumFractionDigits:dec, maximumFractionDigits:dec});
+const MEDAL_NAME = {emas:'Emas', perak:'Perak', perunggu:'Perunggu', harapan:'Harapan'};
+const MK = ['emas','perak','perunggu','harapan'];
+const credit = f => { const c = (CR.foto||[]).find(x => x.file === f); return c ? c.kredit : 'Foto: Humas ITS'; };
+const count = (n, dec=0) => `<span data-count="${n}" data-dec="${dec}">${fmt(n,dec)}</span>`;
+const medal = k => `<span class="m ${k}"></span>`;
+const medalRow = m => MK.map(k => Array.from({length:m[k]||0}, () => medal(k)).join('')).join('');
+const gelar = m => MK.reduce((a,k) => a + (m[k]||0), 0);
+const shortDiv = n => ({'Piranti Cerdas, Sistem Benam & IoT':'IoT','Desain Pengalaman Pengguna':'Desain UX','Pengembangan Aplikasi Permainan':'Game','Pengembangan Perangkat Lunak':'Perangkat Lunak','Pengembangan Bisnis TIK':'Bisnis TIK'})[n] || n;
+function photo(file, {pos='center', shade='bottom', credit:cr=true}={}){
+  return `<img class="ph" src="assets/${file}" style="object-position:${pos}" alt="">`+
+         `<div class="shade ${shade}"></div>` + (cr ? `<div class="credit">${credit(file)}</div>` : '');
+}
+const src = (t, left) => `<div class="src"${left?` style="left:${left}px"`:''}>Sumber: ${t}</div>`;
+const kick = t => `<div class="k">${t}</div>`;
+
+/* rekap gelar ITS per divisi per tahun, dihitung dari daftar tim */
+const PERDIV = D.divisi_detail.map(dv => {
+  const byYear = YEARS.map(y => D.tim_its.filter(t => t.tahun === y && t.divisi === dv.nama).map(t => t.medali).sort((a,b) => MK.indexOf(a)-MK.indexOf(b)));
+  const tot = {emas:0, perak:0, perunggu:0, harapan:0}; byYear.flat().forEach(k => tot[k]++);
+  return {no:dv.no, nama:dv.nama, byYear, tot, n:gelar(tot), tahun:byYear.filter(a => a.length).length};
+});
+const TOTAL_GELAR = PERDIV.reduce((a,d) => a + d.n, 0);
+const GELAR_KARYA = PERDIV.filter(d => !['I','II','III'].includes(d.no)).reduce((a,d) => a + d.n, 0);
+
+/* ---------- grafik: medali ITS per tahun (bertumpuk) ---------- */
+function medalStack(){
+  const W=1664, H=600, base=470, unit=30, bw=150, gw=W/6, col={emas:'var(--gold)',perak:'var(--silver)',perunggu:'var(--bronze)',harapan:'var(--grey)'};
+  let s=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" style="display:block;overflow:visible">`;
+  YEARS.forEach((y,i)=>{
+    const m=yr(y).medali_its, cx=gw*i+gw/2; let top=base;
+    s+=`<g class="grow">`;
+    MK.forEach(k=>{ const h=(m[k]||0)*unit; if(!h) return; top-=h; s+=`<rect x="${cx-bw/2}" y="${top}" width="${bw}" height="${h-2}" fill="${col[k]}"/>`; });
+    s+=`</g>`;
+    s+=`<text x="${cx}" y="${top-16}" text-anchor="middle" font-size="38" font-family="Archivo" font-weight="800" fill="var(--ink)">${gelar(m)}</text>`;
+    s+=`<text x="${cx}" y="${base+48}" text-anchor="middle" font-size="38" font-family="Archivo" font-weight="800" fill="var(--ink)">${y}</text>`;
+    const pos=yr(y).posisi_its;
+    s+=`<text x="${cx}" y="${base+88}" text-anchor="middle" font-size="25" font-family="Source Sans 3" font-weight="${pos===1?700:400}" fill="${pos===1?'var(--blue)':'var(--muted)'}">${pos===1?'Juara Umum':'Juara Umum II'}</text>`;
+  });
+  s+=`<line x1="0" y1="${base}" x2="${W}" y2="${base}" stroke="var(--ink)" stroke-width="2"/>`;
+  return s+'</svg>';
+}
+
+/* ---------- grafik: tim terdaftar per tahun ---------- */
+function scaleChart(){
+  const sk=D.tentang.skala_peserta, W=1060, H=520, base=430, max=3600, bw=110, gap=(W-6*bw)/6;
+  let s=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" style="display:block;overflow:visible">`;
+  sk.forEach((r,i)=>{ const x=gap/2+i*(bw+gap), h=r.tim_terdaftar/max*360, last=r.tahun===2026;
+    s+=`<rect class="grow" x="${x}" y="${base-h}" width="${bw}" height="${h}" fill="${last?'var(--blue)':'var(--grey)'}"/>`;
+    s+=`<text x="${x+bw/2}" y="${base-h-14}" text-anchor="middle" font-size="25" font-family="Archivo" font-weight="800" fill="${last?'var(--blue)':'var(--ink)'}">${fmt(r.tim_terdaftar)}</text>`;
+    s+=`<text x="${x+bw/2}" y="${base+44}" text-anchor="middle" font-size="25" font-family="Archivo" font-weight="700" fill="var(--muted)">${r.tahun}</text>`;
+  });
+  s+=`<line x1="0" y1="${base}" x2="${W}" y2="${base}" stroke="var(--ink)" stroke-width="2"/>`;
+  return s+'</svg>';
+}
+
+/* ---------- grafik: titik 3.367 → 220 ---------- */
+function dotsChart(){
+  const r26=D.tentang.skala_peserta.find(r=>r.tahun===2026), total=r26.tim_terdaftar, fin=r26.finalis_tim;
+  const cols=72, sp=12.4, r=4.3, rows=Math.ceil(total/cols);
+  let seed=19; const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+  const hl=new Set(); while(hl.size<fin) hl.add(Math.floor(rnd()*total));
+  let s=`<svg class="dots" data-stepc="1" viewBox="0 0 ${cols*sp} ${rows*sp}" width="${cols*sp}" height="${rows*sp}" style="display:block">`;
+  for(let i=0;i<total;i++){ s+=`<circle cx="${(i%cols)*sp+sp/2}" cy="${Math.floor(i/cols)*sp+sp/2}" r="${r}"${hl.has(i)?' class="hl"':''}/>`; }
+  return s+'</svg>';
+}
+
+/* =====================================================================
+   SLIDES — edit teks di sini. Struktur tiap slide:
+   { babak, theme:'light'|'dark'|'black', sec (estimasi detik), html, notes:{poin, transisi} }
+   Elemen ber-atribut data-step="n" muncul pada klik ke-n.
+   Urutan bagian mengikuti 6 konten utama dari TOR Scientific Guidance HMTB 2026.
+   ===================================================================== */
+const Y26=yr(2026);
+const S26=D.tentang.skala_peserta.find(r=>r.tahun===2026);
+const PD = n => PERDIV.find(d => d.nama === n);
+const CG = D.cigits_2026;
+const sec = n => kick(`${n} · ${BABAK[n]}`);
+const MASKOT_CR = (CR.maskot && CR.maskot.kredit) || 'Maskot: CiGITS 2026';
+
+
+/* ---------- pembuka bab: satu gaya untuk semua bab ---------- */
+function babIntro(n, foto, pos, judul, notes, transisi, sec=25){
+  return { babak:n, theme:'black', sec, hud:false, html: photo(foto,{pos, shade:'bottom'}) + `
+  <div class="over">${kick(`${n} · ${BABAK[n]}`)}
+  <h1 class="t" style="max-width:1300px">${judul}</h1></div>`, notes:{poin:notes, transisi}};
+}
+
+/* ---------- slide per divisi ---------- */
+const DIV_NOTE = {
+  I:'Pemrograman itu adu algoritma. Penyisihannya tes daring tiga jam, finalnya live coding di lokasi. ITS belum pernah meraih gelar di sini sejak 2021, jadi ini divisi yang masih terbuka.',
+  II:'Keamanan siber formatnya capture the flag. Finalnya attack-defense langsung di lokasi. ITS pernah emas di 2021.',
+  III:'Penambangan data: kalian bangun model machine learning. Di final diberi dataset kejutan dan lima jam untuk membangun model. Data sinyal atau citra medis bisa masuk ke sini.',
+  IV:'Desain UX: merancang aplikasi yang mudah dipakai, dinilai dari riset pengguna dan prototipe. ITS emas tiga tahun berturut-turut di divisi ini.',
+  V:'Animasi: karya 2D atau 3D berdurasi 3 sampai 5 menit bertema kearifan lokal.',
+  VI:'Kota Cerdas: solusi digital untuk layanan kota. Ini divisi paling konsisten untuk ITS, selalu ada gelar sejak 2021.',
+  VII:'KTI: riset yang ditulis sebagai artikel ilmiah format IEEE. We CAN dari Biomedik emas di sini tahun 2024.',
+  VIII:'Perangkat Lunak: aplikasi yang langsung bisa dipakai. Di final, hampir separuh nilai dari tantangan juri.',
+  IX:'IoT: alat fisik yang memadukan sensor, sistem benam, dan AI. Ini divisi yang paling dekat dengan Teknik Biomedik, dan pendaftarnya relatif sedikit. Dosen koordinatornya tahun ini Pak Adib dari Biomedik.',
+  X:'Game: game edukatif. Tahun ini ITS emas lagi di divisi ini lewat Blank Creation.',
+  XI:'Bisnis TIK: model bisnis startup sampai MVP. Cocok kalau kalian punya alat yang ingin dijual.'};
+function divSlide(no){
+  const d=DIV(no), p=PD(d.nama), luring=['I','II','III'].includes(no), dk=CG.dosen_kawal[d.nama]||[];
+  
+  return { babak:2, theme:'light', sec:30, html:`
+    <div style="position:absolute;left:0;top:0;bottom:0;width:560px;background:${no==='IX'?'var(--gold-soft)':'var(--blue-soft)'}"></div>
+    <div class="big" style="position:absolute;left:60px;top:90px;color:${no==='IX'?'var(--gold)':'var(--blue)'};opacity:.25">${no}</div>
+    <img src="assets/maskot/${no}.png" alt="" style="position:absolute;left:130px;top:300px;height:400px;width:300px;object-fit:contain">
+    <div class="credit onpaper" style="left:40px;right:auto">${MASKOT_CR}</div>
+    <div style="margin-left:520px">
+      ${sec(2)}
+      <h1 class="t">Divisi ${no} · ${d.nama}</h1>
+      <div class="p" style="margin-top:12px;max-width:1150px">${d.inti}</div>
+      <div style="margin-top:20px">
+        ${[['Penyisihan',d.penyisihan],['Final',d.final+' <b>('+(luring?'luring':'daring')+')</b>'],['Kunci nilai',d.kunci]].map(([k,v],i)=>`<div style="display:grid;grid-template-columns:210px 1fr;gap:24px;align-items:center;padding:10px 0;border-top:2px solid var(--paper-2)"><div><span class="tag" style="background:${i===2?'var(--gold)':'var(--blue)'};color:${i===2?'var(--ink)':'#fff'}">${k}</span></div><div class="p" style="line-height:1.22;${i===2?'font-weight:700':''}">${v}</div></div>`).join('')}
+      </div>
+      <div style="display:grid;grid-template-columns:0.8fr 1.5fr 1.2fr;gap:24px;margin-top:18px">
+        <div style="background:var(--blue-soft);border-radius:10px;padding:16px 22px"><div class="k" style="color:var(--ink)">Pendaftar 2026</div><div class="mid blue" style="margin-top:4px">${fmt(REG[d.nama])}</div></div>
+        <div style="background:var(--blue-soft);border-radius:10px;padding:16px 22px"><div class="k" style="color:var(--ink)">ITS 2021–2026</div><div class="s" style="margin-top:10px">${p.n ? `<span class="dots-row mini-m" style="display:inline-flex;flex-wrap:nowrap;gap:4px;vertical-align:middle">${medalRow(p.tot)}</span><br><b>${p.n} gelar</b> (${p.tot.emas} emas), ada di ${p.tahun} dari 6 tahun` : '<b>Belum ada gelar</b> sejak 2021'}</div></div>
+        <div style="background:var(--blue-soft);border-radius:10px;padding:16px 22px"><div class="k" style="color:var(--ink)">Dosen koordinator</div><div class="s" style="margin-top:10px;font-weight:700">${CG.dosen_koordinator[d.nama]}</div><div class="s muted">CiGITS 2026</div></div>
+      </div>
+    </div>
+    ${src('Deck CiGITS 2026; Panduan GEMASTIK 2026 Bab III; statistik resmi; rekap tim ITS', 648)}`,
+    notes:{poin:DIV_NOTE[no], transisi: no==='XI' ? 'Itu sebelas divisinya. Sekarang kita lihat pengalaman ITS di divisi-divisi itu.' : 'Lanjut ke divisi berikutnya.'}};
+}
+
+const SLIDES = [
+
+/* ===================== SAMPUL & DAFTAR ISI ===================== */
+{ babak:1, theme:'black', sec:30, hud:false, html: `
+  <img class="ph" src="assets/2026-pelepasan-siluet.jpg" style="object-position:center 40%;filter:grayscale(.35) contrast(1.15) brightness(.85)" alt="">
+  <div class="shade" style="background:linear-gradient(90deg,rgba(1,26,64,.92) 0%,rgba(1,26,64,.75) 42%,rgba(1,26,64,.15) 75%)"></div>
+  <div class="credit">${credit('2026-pelepasan-siluet.jpg')} · Pelepasan Kontingen GEMASTIK XIX</div>
+  <div style="position:relative;max-width:1500px">
+    <h1 class="t" style="font-size:var(--f1);font-weight:900;font-stretch:80%;line-height:.92;margin-top:60px">Persiapan Menuju GEMASTIK 2027</h1>
+    <div class="rule"></div>
+    <div class="p">Pengenalan GEMASTIK, pengalaman ITS, dan tips bagi mahasiswa Teknik Biomedik</div>
+  </div>
+  <div style="position:absolute;left:128px;bottom:110px">
+    <div class="p"><b>Fuad Dary Rosyadi, S.Kom., M.Kom.</b></div>
+    <div class="s muted">Departemen Teknologi Informasi ITS · Koordinator Clinic GEMASTIK ITS (CiGITS) 2026</div>
+    <div class="s muted" style="margin-top:6px">Sabtu, 5 Desember 2026 · Hall Lt. 11 Tower 2 ITS</div>
+  </div>`,
+  notes:{poin:'Perkenalkan diri: dosen Teknologi Informasi, tahun ini koordinator Clinic GEMASTIK ITS. Foto di belakang ini diambil di ruangan ini juga, waktu pelepasan kontingen GEMASTIK XIX bulan Oktober lalu.', transisi:'Ada lima hal yang akan kita bahas.'}},
+
+{ babak:1, theme:'light', sec:40, html:`
+  <h1 class="t">Yang akan kita bahas hari ini</h1>
+  <div style="margin-top:50px;max-width:1300px">${[1,2,3,4,5].map(n=>`<div style="display:grid;grid-template-columns:110px 1fr;align-items:center;padding:20px 0;border-top:2px solid var(--paper-2)"><div class="mid blue">${n}</div><div class="p" style="font-weight:700">${BABAK[n]}</div></div>`).join('')}</div>`,
+  notes:{poin:'Ada lima hal yang akan kita bahas: apa itu GEMASTIK, divisi-divisinya, pengalaman dan contoh kasus dari peserta sebelumnya, tahapan dan jadwalnya, lalu tips untuk menyiapkan tim dan karya untuk 2027.', transisi:'Kita mulai dari bagian pertama.'}},
+
+
+/* ===================== 1 · PENGERTIAN DAN TUJUAN ===================== */
+babIntro(1,'2022-piala-penyerahan.jpg','center 32%','Apa itu GEMASTIK, dan piala apa yang diperebutkan?','Bagian pertama: apa itu GEMASTIK. Tanya ke audiens: ada yang tahu piala di foto ini? Ada yang tahu namanya? Tunggu dua-tiga jawaban.','Namanya agak panjang.'),
+{ babak:1, theme:'light', sec:45, html:`
+  ${kick('Piala juara umum GEMASTIK')}
+  <div class="big" style="margin-top:40px;color:var(--blue)">Samyakbya<br>Padesa Widya</div>
+  <div class="mid" data-step="1" style="margin-top:40px;font-weight:700;font-stretch:95%">“Informasi yang Benar untuk Pengetahuan”</div>
+  <div class="p" data-step="2" style="margin-top:44px;max-width:1400px">Piala bergilir ini diberikan ke kampus dengan perolehan medali terbaik.</div>
+  ${src('Panduan GEMASTIK 2026 (Kemdiktisaintek), Bab II.E')}`,
+  notes:{poin:'Namanya Samyakbya Padesa Widya, artinya informasi yang benar untuk pengetahuan. Piala ini bergilir, diberikan ke kampus dengan perolehan medali terbaik.', transisi:'Lalu GEMASTIK itu sebenarnya apa?'}},
+
+{ babak:1, theme:'light', sec:60, html:`
+  ${sec(1)}
+  <h1 class="t">GEMASTIK: Pagelaran Mahasiswa Nasional Bidang Teknologi Informasi dan Komunikasi</h1>
+  <div class="cols" style="grid-template-columns:repeat(3,1fr);gap:40px;margin-top:36px">
+    ${[['Kompetisi nasional','','Diselenggarakan Belmawa Kemdiktisaintek, bersama PIMNAS, ONMIPA, Satria Data, dan lainnya.'],['Edisi ke-19','Digelar setiap tahun','Tahun 2026 adalah penyelenggaraan yang ke-19.'],['Maks. 3 orang','per tim','Mahasiswa aktif program sarjana (S1) atau diploma, terdaftar di PDDIKTI.']].map(c=>`<div style="background:var(--blue);color:#F6F2EA;border-radius:14px;padding:26px 34px 28px"><div class="mid">${c[0]}</div>${c[1]?`<div class="p" style="font-weight:700;margin-top:12px">${c[1]}</div>`:''}<div class="s" style="opacity:.82;margin-top:8px">${c[2]}</div></div>`).join('')}
+  </div>
+  <div class="k" style="color:var(--ink);margin-top:36px">Tujuannya</div>
+  <div class="cols" style="grid-template-columns:repeat(3,1fr);gap:40px;margin-top:18px">
+    ${[['IX','Menguasai TIK','termasuk kecerdasan artifisial'],['IV','Berkarya dan berinovasi','di bidang teknologi informasi'],['VI','Menyelesaikan masalah nyata','di lingkungan dan masyarakat']].map((t,i)=>`<div style="display:grid;grid-template-columns:110px 1fr;gap:22px;align-items:center" ${i?`data-step="${i}"`:''}><div style="height:110px;background:var(--blue-soft);border-radius:12px;display:flex;align-items:center;justify-content:center"><img src="assets/maskot/${t[0]}.png" style="max-height:88px;max-width:88px" alt=""></div><div><div class="p" style="font-weight:700;line-height:1.1">${t[1]}</div><div class="s muted" style="margin-top:4px">${t[2]}</div></div></div>`).join('')}
+  </div>
+  ${src('Panduan SIMKATMAWA 2026, Bab VI (Penilaian Kompetisi Belmawa); Panduan GEMASTIK 2026, Bab I–II')}`,
+  notes:{poin:'GEMASTIK singkatan dari Pagelaran Mahasiswa Nasional Bidang Teknologi Informasi dan Komunikasi. Ini kompetisi tingkat nasional yang diselenggarakan Belmawa Kemdiktisaintek, bersama kompetisi lain seperti PIMNAS, ONMIPA, dan Satria Data. Tahun ini sudah yang ke-19. Satu tim maksimal tiga orang, mahasiswa aktif S1 atau diploma. Tujuannya tiga: menguasai TIK, berkarya, dan menyelesaikan masalah nyata.', transisi:'Pesertanya banyak sekali.'}},
+{ babak:1, theme:'light', sec:40, html:`
+  ${sec(1)}
+  <h1 class="t">Sekitar 3.000 tim mendaftar tiap tahun. Yang lolos final 20 tim per divisi.</h1>
+  <div class="cols" style="grid-template-columns:1060px 1fr;margin-top:56px;align-items:end">
+    <div>${scaleChart()}</div>
+    <div style="padding-bottom:90px">
+      <div class="big blue">${count(S26.tim_terdaftar)}</div><div class="s muted">tim mendaftar di 2026, dari ${fmt(S26.pt)} perguruan tinggi</div>
+      <div class="mid" style="margin-top:36px">${count(S26.finalis_tim)}</div><div class="s muted">tim finalis</div>
+    </div>
+  </div>
+  ${src('Panduan GEMASTIK 2026 (2021–2025); statistik resmi GEMASTIK XIX (2026)')}`,
+  notes:{poin:'Enam tahun terakhir pendaftarnya antara 2.600 sampai 3.400 tim. Tahun ini 3.367 tim dari 208 kampus. Yang masuk final hanya 220 tim.', transisi:'Tim-tim itu tersebar di sebelas divisi.'}},
+
+
+/* ===================== 2 · BIDANG LOMBA ===================== */
+babIntro(2,'2025-tim-juara.jpg','center 40%','Dari pemrograman sampai bisnis TIK','Bagian kedua: bidang lomba. GEMASTIK punya sebelas divisi, dan setiap divisi punya format dan kriteria penilaian sendiri.','Ini sebelas divisinya.'),
+{ babak:2, theme:'light', sec:50, html:(()=>{
+  const cells=D.divisi_detail.map(d=>`<div style="text-align:center">
+      <div style="height:150px;display:flex;align-items:flex-end;justify-content:center"><img src="assets/maskot/${d.no}.png" alt="" style="max-height:150px;max-width:150px"></div>
+      <div class="s" style="font-weight:700;margin-top:10px;line-height:1.15"><span class="${d.no==='IX'?'gold':'blue'}">${d.no}</span> · ${shortDiv(d.nama)}</div>
+      <div class="s muted">${['I','II','III'].includes(d.no)?'final luring':'final daring'}</div></div>`).join('');
+  return `${sec(2)}
+  <h1 class="t">Sebelas divisi: tiga lomba langsung, delapan lomba karya</h1>
+  <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:30px 20px;margin-top:40px">${cells}</div>
+  <div class="credit onpaper">${MASKOT_CR}</div>
+  ${src('Panduan GEMASTIK 2026; Deck Sosialisasi CiGITS 2026')}`;})(),
+  notes:{poin:'Masing-masing divisi punya maskot di CiGITS. Divisi I sampai III adalah lomba langsung: pemrograman, keamanan siber, penambangan data, finalnya datang ke lokasi. Divisi IV sampai XI adalah lomba karya, finalnya lewat video. Kita lihat satu per satu dengan cepat.', transisi:'Mulai dari Divisi I.'}},
+
+...['I','II','III','IV','V','VI','VII','VIII','IX','X','XI'].map(divSlide),
+
+
+/* ===================== 3 · PENGALAMAN DAN STUDI KASUS ===================== */
+babIntro(3,'2023-juara-umum-2.jpg','center 40%','ITS juara umum tiga tahun berturut-turut, 2021–2023','Bagian ketiga: pengalaman dan studi kasus. Tahun 2021, 2022, dan 2023 ITS juara umum GEMASTIK; foto ini dari 2023 di Universitas Brawijaya. Kita lihat dari divisi mana saja gelar-gelar ITS datang, lalu kisah tim-tim Biomedik.','Gelar-gelar ITS datang dari divisi mana saja?'),
+{ babak:3, theme:'light', sec:100, html:(()=>{
+  const rows=[...PERDIV].sort((a,b)=>b.n-a.n||b.tot.emas-a.tot.emas);
+  const cell=arr=>arr.length?`<span class="dots-row" style="justify-content:center;gap:6px">${arr.map(k=>medal(k)).join('')}</span>`:'<span class="muted">–</span>';
+  const totTxt=t=>`${t.emas}E · ${t.perak}P · ${t.perunggu}Pr · ${t.harapan}H`;
+  return `<h1 class="t" style="margin-top:0">Rincian gelar ITS per divisi, 2021–2026</h1>
+  <table class="rekap">
+    <tr><th style="text-align:left">Divisi</th>${YEARS.map(y=>`<th>${y}</th>`).join('')}<th>Total</th><th>Tahun meraih</th></tr>
+    ${rows.map(r=>`<tr class="${r.n===0?'kosong':''}"><td style="text-align:left;font-weight:700">${r.nama}</td>${r.byYear.map(a=>`<td>${cell(a)}</td>`).join('')}
+      <td style="font-family:var(--display);font-weight:700">${r.n?totTxt(r.tot):'Belum pernah'}</td><td style="font-family:var(--display);font-weight:700">${r.tahun}/6</td></tr>`).join('')}
+  </table>
+  <div class="s muted" style="margin-top:14px;display:flex;gap:28px;align-items:center">${MK.map(k=>`<span>${medal(k)} ${MEDAL_NAME[k]}</span>`).join('')}<span>E/P/Pr/H = emas/perak/perunggu/harapan</span></div>
+  ${src('dihitung dari daftar tim ITS peraih gelar 2021–2026 (ITS News, Ditmawa ITS, Kemdiktisaintek, FTEIC ITS)')}`;})(),
+  notes:{poin:'Ini rincian gelar ITS per divisi, enam tahun terakhir, diurutkan dari yang paling banyak. Kota Cerdas selalu ada gelarnya. IoT dan Perangkat Lunak lima dari enam tahun. Pemrograman belum pernah menyumbang gelar sejak 2021.', transisi:'Kalau diringkas, kekuatan ITS ada di sini.'}},
+
+{ babak:3, theme:'light', sec:60, html:(()=>{
+  const kc=PD('Kota Cerdas'), iot=PD('Piranti Cerdas, Sistem Benam & IoT'), ux=PD('Desain Pengalaman Pengguna'), ppl=PD('Pengembangan Perangkat Lunak');
+  const card=(d,label,line)=>`<div><div class="big blue">${count(d.n)}</div><div class="s muted">gelar</div><div class="p" style="font-weight:700;margin-top:14px">${label}</div><div class="s muted" style="margin-top:6px">${line}</div></div>`;
+  return `${sec(3)}
+  <h1 class="t">Kekuatan ITS ada di divisi karya</h1>
+  <div class="cols" style="grid-template-columns:repeat(4,1fr);gap:56px;margin-top:60px">
+    ${card(kc,'Kota Cerdas',`Ada gelar setiap tahun sejak 2021. ${kc.tot.emas} di antaranya emas.`)}
+    ${card(iot,'IoT','Emas tiga tahun terakhir: 2024, 2025, 2026.')}
+    ${card(ppl,'Perangkat Lunak',`${ppl.tot.emas} di antaranya emas.`)}
+    ${card(ux,'Desain UX','Emas tiga tahun terakhir: 2024, 2025, 2026.')}
+  </div>
+  <div class="p" data-step="1" style="margin-top:70px;border-left:6px solid var(--gold);padding-left:24px"><b>${GELAR_KARYA} dari ${TOTAL_GELAR}</b> gelar ITS sejak 2021 datang dari divisi karya (IV–XI). Divisi lomba langsung masih jadi pekerjaan rumah.</div>
+  ${src('dihitung dari daftar tim ITS peraih gelar 2021–2026')}`;})(),
+  notes:{poin:'Kekuatan ITS ada di divisi karya. Kota Cerdas tiga belas gelar, IoT sepuluh, Perangkat Lunak tujuh, Desain UX enam. IoT dan UX emas tiga tahun terakhir. Dari 51 gelar sejak 2021, 47 datang dari divisi karya, dan divisi karya inilah yang paling cocok untuk anak Biomedik.', transisi:'Sekarang tahun ini.'}},
+
+{ babak:3, theme:'light', sec:45, html:`
+  <div class="cols" style="grid-template-columns:640px 1fr;gap:70px">
+    <div>
+      ${sec(3)}
+      <h1 class="t">2026: dari ${fmt(S26.tim_terdaftar)} tim, ${S26.finalis_tim} yang lolos final</h1>
+      <div class="big gold" style="margin-top:56px" data-step="1">${count(S26.acceptance_rate_persen,2)}%</div>
+      <div class="s" data-step="1">tingkat kelolosan nasional, kira-kira <b>1 dari 15 tim</b>.</div>
+    </div>
+    <div style="padding-top:10px">${dotsChart()}<div class="s muted" style="margin-top:12px">Satu titik = satu tim.</div></div>
+  </div>
+  ${src('statistik resmi GEMASTIK XIX; BINUS University; ITS (2026)')}`,
+  notes:{poin:'Satu titik di gambar ini satu tim, totalnya 3.367. Setelah diklik, yang tersisa hanya 220 titik kuning, yaitu finalis. Kira-kira satu dari lima belas.', transisi:'Bagaimana dengan tim ITS?'}},
+
+{ babak:3, theme:'light', sec:50, html:(()=>{
+  const list=D.finalis_2026_per_pt.data.slice(0,8), max=24;
+  return `<div class="cols" style="grid-template-columns:700px 1fr;gap:90px">
+    <div>${sec(3)}
+      <h1 class="t">96 tim ITS mendaftar, 24 lolos final</h1>
+      <div class="big blue" style="margin-top:44px">${count(96)} <span class="muted" style="font-weight:400">→</span> ${count(24)}</div>
+      <div class="big gold" style="margin-top:40px" data-step="1">${count(25)}%</div>
+      <div class="s" data-step="1">tingkat kelolosan tim ITS, kira-kira <b>1 dari 4 tim</b>.<br>Nasional: ${fmt(S26.acceptance_rate_persen,2)}%, kira-kira 1 dari 15.</div>
+    </div>
+    <div style="padding-top:120px"><div class="k" style="color:var(--ink);margin-bottom:14px">Kampus dengan finalis terbanyak</div>
+      ${list.map(r=>`<div style="display:grid;grid-template-columns:240px 1fr 60px;align-items:center;gap:16px;height:54px"><div class="s" style="text-align:right;${r.pt==='ITS'?'font-weight:700':''}">${r.pt}</div><div class="growx" style="height:28px;width:${r.finalis/max*100}%;background:${r.pt==='ITS'?'var(--blue)':'var(--grey)'}"></div><div class="s" style="font-weight:700">${r.finalis}</div></div>`).join('')}
+      <div class="s muted" style="margin-top:18px">96 = tim ITS yang tercatat di statistik resmi. Tiap kampus maks. 3 finalis per divisi.</div></div>
+  </div>
+  ${src('statistik resmi GEMASTIK XIX (tim per kampus); GoodStats, 22 Sep 2026 (finalis per kampus)')}`;})(),
+  notes:{poin:'Dari 96 tim ITS, 24 lolos final. Itu 25 persen, satu dari empat tim, sementara rata-rata nasional 6,53 persen. ITS punya finalis terbanyak bersama UI. Tantangannya di final: bagaimana finalis jadi emas.', transisi:'Hasil finalnya seperti ini.'}},
+{ babak:3, theme:'light', sec:80, html:(()=>{
+  const ts=tims(2026);
+  return `<div class="k" style="display:flex;align-items:center;gap:16px">3 · Pengalaman dan studi kasus <span class="dots-row" style="gap:6px">${medalRow(Y26.medali_its)}</span></div>
+  <h1 class="t">2026: ITS Juara Umum II, enam gelar di lima divisi</h1>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px">
+    ${ts.map(t=>{const lintas=new Set(t.anggota.map(a=>a.departemen)).size>1;
+      return `<div style="background:${t.medali==='emas'?'var(--gold-soft)':'var(--blue-soft)'};border-radius:12px;padding:22px 26px;min-height:300px">
+        <div style="display:flex;align-items:center;gap:10px">${medal(t.medali)}<span class="s" style="font-weight:700">${MEDAL_NAME[t.medali]} · ${shortDiv(t.divisi)}</span>${lintas?'<span class="tag" style="background:var(--blue);color:#fff;margin-left:auto;font-size:18px">lintas dept.</span>':''}</div>
+        <div class="p" style="font-family:var(--display);font-weight:900;margin-top:8px;line-height:1.05">${t.tim}</div>
+        ${t.anggota.map(a=>`<div class="s" style="margin-top:6px;line-height:1.15">${a.nama} <span class="muted">· ${a.departemen}</span></div>`).join('')}</div>`;}).join('')}
+  </div>
+  ${src('ITS (its.ac.id/?p=73064), 22 Nov 2026; rilis ITS di Pawarta Jatim')}`;})(),
+  notes:{poin:'Tiga emas di Desain UX (TB Fighters), IoT (Para Pencari Berkah, tim Teknik Biomedik), dan Game (Blank Creation); satu perunggu Kota Cerdas (JEWAN ENJOYER); dua harapan (Bismillah Medalis di IoT, TAMasStanis di Perangkat Lunak). Lihat departemennya: Teknologi Kedokteran, DKV, Sistem Informasi, Teknik Komputer, Teknik Biomedik. Tiga tim isinya lintas departemen. GEMASTIK bukan cuma untuk anak Informatika.', transisi:'Sekarang studi kasus dari Biomedik sendiri.'}},
+{ babak:3, theme:'light', sec:100, html:(()=>{
+  const cell=(yrTxt,img,pos,name,med,div,karya,line)=>`<div>
+    <img class="ph2" src="assets/${img}" style="object-position:${pos}" alt="">
+    <div class="yr">${yrTxt}</div>
+    <div class="s" style="display:flex;align-items:center;gap:10px">${medal(med)} <b>${MEDAL_NAME[med]} ${div}</b></div>
+    <div class="team">${name}</div>
+    <div class="s"><b>${karya}</b>: ${line}</div>
+    <div class="s muted" style="margin-top:10px;line-height:1.25">${team(name).anggota.map(a=>a.nama).join(', ')}</div></div>`;
+  return `${sec(3)}
+  <h1 class="t">Teknik Biomedik selalu meraih medali sejak 2023</h1>
+  <div class="pod">
+    ${cell('2023','2023-slumber-tbiomedik.jpg','center 62%','Slumber Squad','perak','IoT','I-Sleep','kasur pendeteksi sleep apnea tanpa kabel, akurasi 92%')}
+    ${cell('2024','2024-wecan.jpg','left center','We CAN','emas','KTI','VisMoIR','kamera termal untuk mengukur tanda vital tanpa sentuhan')}
+    ${cell('2025','2025-safe-yono.jpg','center 40%','YONO','perak','IoT','SAFE','rompi pintar pendeteksi jatuh untuk lansia')}
+    ${cell('2025','2025-iot-sapu-bersih.jpg','center 55%','Masuk Surga','perunggu','IoT','Hi-Me!','cermin untuk cek 8 tanda vital dalam 3 menit')}
+    ${cell('2026','2026-gemastik-3.jpg','center 45%','Para Pencari Berkah','emas','IoT','Triago','triase pasien IGD dengan sensor dan AI')}
+  </div>
+  ${src('Dept. Teknik Biomedik ITS; ITS News; Kemdiktisaintek; Ditmawa ITS; Antara (2023–2026)')}<div class="credit onpaper">Foto: Humas ITS, Dept. Teknik Biomedik ITS</div>`;})(),
+  notes:{poin:'Ini kakak tingkat kalian. Sejak 2023 selalu ada tim Biomedik yang meraih medali: perak IoT 2023, emas KTI 2024, perak dan perunggu IoT 2025, emas IoT 2026. Semua karyanya alat kesehatan, semua berangkat dari masalah pasien. Hi-Me! malah berangkat dari tugas akhir.', transisi:'Di balik tim-tim itu ada pembimbingnya.'}},
+
+{ babak:3, theme:'black', sec:40, html: `
+  <img class="ph" src="assets/biomedik-dosen-mahasiswa.jpg" style="object-position:center 30%" alt="">
+  <div class="shade" style="background:linear-gradient(180deg,rgba(6,10,22,0) 66%,rgba(6,10,22,.92) 86%)"></div>
+  <div class="credit">${credit('biomedik-dosen-mahasiswa.jpg')}</div>
+  <div style="position:absolute;left:128px;right:128px;bottom:96px;color:#F6F2EA">
+    ${kick('Studi kasus · Pembimbing')}
+    <div class="mid" style="margin-top:8px;font-size:60px">Bu Nada membimbing 4 dari 5 tim Biomedik peraih medali</div>
+    <div class="s muted" style="margin-top:10px">Nada Fitrieyatul Hikmah, S.T., M.T. (kiri) dan Muhammad Adib Syamlan, S.T., M.T. (pembimbing YONO 2025, dosen koordinator IoT CiGITS 2026)</div>
+  </div>`,
+  notes:{poin:'Ini Bu Nada dan Pak Adib. Bu Nada membimbing Slumber Squad, We CAN, Masuk Surga, dan Para Pencari Berkah, termasuk Triago yang tahun ini emas di IoT: alat triase pasien IGD dengan sensor dan AI. Pak Adib membimbing YONO dan tahun ini dosen koordinator Divisi IoT di CiGITS. Kalian punya pembimbing berpengalaman di departemen sendiri.', transisi:'Bukan hanya Biomedik. Karya bertema kesehatan memang sering menang.'}},
+
+{ babak:3, theme:'light', sec:60, html:(()=>{
+  const rows=[['Karya Tulis Ilmiah',[['SahabatCAPD','2022','emas'],['VisMoIR','2024','emas']]],['IoT',[['I-Sleep','2023','perak'],['SAFE','2025','perak'],['Hi-Me!','2025','perunggu'],['Triago','2026','emas']]],['Desain UX',[['RawatKasih','2025','emas']]],['Perangkat Lunak',[['TB Vector','2025','emas']]]];
+  return `${sec(3)}
+  <h1 class="t">Karya bertema kesehatan menang di empat divisi</h1>
+  <div style="margin-top:44px">${rows.map(r=>`<div style="display:grid;grid-template-columns:420px 1fr;align-items:center;min-height:84px;border-top:2px solid var(--paper-2)"><div class="p" style="font-weight:700">${r[0]}</div><div style="display:flex;flex-wrap:wrap;gap:16px 44px">${r[1].map(k=>`<span class="s" style="display:flex;align-items:center;gap:10px">${medal(k[2])}<b>${k[0]}</b><span class="muted">${k[1]}</span></span>`).join('')}</div></div>`).join('')}</div>
+  <div class="s" data-step="1" style="margin-top:34px;border-left:6px solid var(--gold);padding-left:22px;max-width:1500px">Tim dari Teknik Biomedik atau Teknologi Kedokteran ikut di <b>5 dari 9 gelar ITS tahun 2025</b> dan <b>3 dari 6 gelar tahun 2026</b>, termasuk 2 dari 3 emas tiap tahun.</div>
+  ${src('ITS News; FTEIC ITS; Ditmawa ITS; Kemdiktisaintek; Antara (2022–2026)')}`;})(),
+  notes:{poin:'Karya bertema kesehatan menang di KTI, IoT, UX, dan Perangkat Lunak. SahabatCAPD untuk pasien gagal ginjal, RawatKasih untuk perawat panti wreda, TB Vector untuk deteksi batuk TBC. Tim Biomedik dan Teknologi Kedokteran ikut di lima dari sembilan gelar ITS tahun lalu.', transisi:'Lalu bagaimana tahapan untuk ikut?'}},
+
+/* ===================== 4 · TAHAPAN SELEKSI DAN JADWAL ===================== */
+babIntro(4,'2026-pelepasan-kontingen.jpg','center 45%','29 Oktober 2026, 24 tim finalis ITS dilepas di ruangan ini','Masuk ke bagian keempat: tahapan seleksi dan jadwal. Lima minggu lalu, di ruangan ini, 24 tim finalis ITS dilepas ke GEMASTIK XIX. Semoga tahun depan ada tim Biomedik di depan sana. Kita lihat dulu jadwal resmi dari panduan, lalu bagaimana CiGITS menyiapkan tim sampai ke titik itu.','Ini jadwal resmi GEMASTIK 2026.'),
+{ babak:4, theme:'light', sec:70, html:(()=>{
+  const W=1500, k=W/2000;
+  const box=(x1,y1,x2,y2,st)=>`<div data-step="${st}" style="position:absolute;left:${x1*k}px;top:${y1*k}px;width:${(x2-x1)*k}px;height:${(y2-y1)*k}px;border:6px solid var(--gold);border-radius:6px;box-shadow:0 0 0 3px rgba(255,255,255,.6)"></div>`;
+  const keys=[['27 Jul – 14 Agu','Pendaftaran PT & tim','diperpanjang s.d. 17 Agu'],['15 Agu – 2 Sep','Penjurian proposal Div III–XI',''],['Minggu 1 Sep','Pengumuman finalis',''],['26 – 30 Okt','Daftar ulang finalis',''],['10 – 13 Nov','Babak final','']];
+  return `${sec(4)}
+  <h1 class="t">Jadwal resmi GEMASTIK 2026</h1>
+  <div style="position:relative;width:${W}px;margin-top:26px">
+    <img src="assets/jadwal-panduan-2026.jpg" alt="Timeline GEMASTIK XIX/2026 dari Panduan GEMASTIK 2026" style="width:${W}px;display:block;border-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,.12)">
+    ${box(706,170,922,705,1)}${box(1174,334,1505,705,1)}${box(1507,170,1641,705,2)}${box(1643,170,1796,705,2)}${box(1798,170,1987,705,2)}
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:24px;margin-top:18px">
+    ${keys.map((x,i)=>`<div ${i?`data-step="${i<2?1:2}"`:'data-step="1"'}><div class="p gold" style="font-family:var(--display);font-weight:900">${x[0]}</div><div class="s" style="font-weight:700">${x[1]}</div>${x[2]?`<div class="s muted">${x[2]}</div>`:''}</div>`).join('')}
+  </div>
+  ${src('Panduan GEMASTIK 2026, Bab II.H (Timeline Gemastik XIX/2026); situs resmi GEMASTIK (perpanjangan pendaftaran)')}`;})(),
+  notes:{poin:'Ini jadwal resmi dari panduan. Pendaftaran 27 Juli sampai 14 Agustus, lalu diperpanjang sampai 17 Agustus. Divisi I dan II lomba penyisihan daring di akhir Agustus. Divisi III sampai XI mengunggah proposal, dinilai 15 Agustus sampai 2 September. Finalis diumumkan awal September, daftar ulang 26 sampai 30 Oktober, final 10 sampai 13 November.', transisi:'Di ITS, persiapannya dimulai jauh sebelum itu, lewat CiGITS.'}},
+{ babak:4, theme:'light', sec:75, html:(()=>{
+  const box=(x,y,w,t,kind)=>`<div style="position:absolute;left:${x}px;top:${y}px;width:${w}px;height:76px;display:flex;align-items:center;justify-content:center;text-align:center;border-radius:10px;font-weight:700;line-height:1.1;${kind==='main'?'background:var(--blue);color:#fff':kind==='hima'?'background:var(--gold-soft);border:3px solid var(--gold);color:var(--ink)':'background:#fff;border:3px solid var(--blue);color:var(--ink)'}" class="s"><div>${t}</div></div>`;
+  const L='stroke="var(--blue)" stroke-width="4" fill="none"';
+  const tugas=[['II','Koordinasi','Mengoordinasi semua tim GEMASTIK di ITS.'],['VIII','Fasilitasi','Membantu administrasi dan persuratan peserta.'],['IX','Pendampingan','Membimbing dan mengawal ide dari penyisihan sampai final.']];
+  return `${sec(4)}
+  <h1 class="t">CiGITS: klinik GEMASTIK di ITS</h1>
+  <div class="p muted" style="margin-top:12px">Clinic GEMASTIK ITS, tim di bawah Direktorat Kemahasiswaan yang mendampingi semua tim GEMASTIK ITS.</div>
+  <div style="position:absolute;left:128px;top:340px;width:820px;height:600px">
+    <svg width="820" height="600" style="position:absolute;left:0;top:0">
+      <path class="draw" ${L} d="M410 76 V120 M410 196 V240 M410 316 V350 H190 V390 M410 350 H630 V390 M190 466 V510 M630 466 V510"/>
+    </svg>
+    ${box(260,0,300,'Ditmawa ITS')}
+    ${box(210,120,400,'Tim CiGITS 2026','main')}
+    ${box(260,240,300,'Tim Penasehat')}
+    ${box(40,390,300,'Tim Dosen Koordinator')}
+    ${box(480,390,300,'Tim Mahasiswa')}
+    ${box(40,510,300,'Tim Dosen Kawal')}
+    ${box(480,510,300,'BEM dan HIMA<br><span style="font-weight:400">(termasuk HMTB)</span>','hima')}
+  </div>
+  <div style="position:absolute;left:1040px;top:340px;width:752px">
+    <div class="k" style="color:var(--ink)">Tugas CiGITS</div>
+    ${tugas.map((t,i)=>`<div style="display:grid;grid-template-columns:120px 1fr;gap:24px;align-items:center;margin-top:26px" ${i?`data-step="${i}"`:''}>
+      <div style="height:120px;background:var(--blue-soft);border-radius:12px;display:flex;align-items:center;justify-content:center"><img src="assets/maskot/${t[0]}.png" alt="" style="max-height:96px;max-width:96px"></div>
+      <div><div class="p" style="font-weight:700">${t[1]}</div><div class="s muted" style="margin-top:4px">${t[2]}</div></div></div>`).join('')}
+    <div class="s" style="margin-top:30px"><b class="gold">${CG.apa.slogan}</b> · Instagram <b>@cigits26</b> · linktr.ee/cigits</div>
+  </div>
+  <div class="credit onpaper">${MASKOT_CR}</div>
+  ${src('Deck Sosialisasi CiGITS 2026 (#CiGITS 2026, Tugas Tim CiGITS); Instagram @cigits26')}`;})(),
+  notes:{poin:'CiGITS itu Clinic GEMASTIK ITS, di bawah Direktorat Kemahasiswaan. Strukturnya: tim penasehat, tim dosen koordinator dan dosen kawal per divisi, serta tim mahasiswa bersama BEM dan HIMA, jadi HMTB juga bagian dari CiGITS. Tugasnya tiga: koordinasi semua tim GEMASTIK di ITS, membantu administrasi, dan mengawal ide dari penyisihan sampai final.', transisi:'Ini alur yang dilalui tim ITS.'}},
+
+
+{ babak:4, theme:'light', sec:60, html:(()=>{
+  const st=CG.alur_8_tahap, masc=['I','IX','IV','II','VII','X','VIII','XI'];
+  return `${sec(4)}
+  <h1 class="t">Alur tim ITS: delapan tahap dari daftar sampai juara</h1>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:36px 40px;margin-top:44px">${st.map((t,i)=>`<div style="display:grid;grid-template-columns:110px 1fr;gap:16px;align-items:center" ${i>=4?'data-step="1"':''}>
+    <div style="height:110px;display:flex;align-items:center;justify-content:center;background:${i<5?'var(--blue-soft)':'var(--paper-2)'};border-radius:8px"><img src="assets/maskot/${masc[i]}.png" alt="" style="max-height:90px;max-width:90px"></div>
+    <div><div class="mid ${i<5?'blue':''}" style="line-height:1">${i+1}</div><div class="s" style="font-weight:700;margin-top:6px;line-height:1.2">${t}</div></div></div>`).join('')}</div>
+  <div class="s" style="margin-top:40px;display:flex;gap:40px"><span><span class="m" style="background:var(--blue-soft);border-radius:3px"></span> tahap di ITS (1–5)</span><span><span class="m" style="background:var(--paper-2);border-radius:3px"></span> tahap nasional (6–8)</span></div>
+  <div class="credit onpaper">${MASKOT_CR}</div>
+  ${src('Deck Sosialisasi CiGITS 2026 (Alur Pendaftaran Tim ITS)')}`;})(),
+  notes:{poin:'Alurnya delapan tahap. Lima tahap pertama di ITS: siapkan karya, daftar ke CiGITS, ikut workshop dan cross evaluation, seleksi sepuluh tim perwakilan per divisi, lalu urus administrasi. Tiga tahap terakhir di tingkat nasional: penyisihan, final, dan semoga juara.', transisi:'Ini tanggal-tanggal tahap di ITS tahun ini.'}},
+
+{ babak:4, theme:'light', sec:90, html:(()=>{
+  const ce=CG.cross_evaluation;
+  const st=[['11 Mei','Pengumuman CiGITS 2026',''],['18 Mei – 21 Jun','Pendaftaran seleksi internal','Diperpanjang dari 5 Jun.'],['26 Mei','Sosialisasi','Lewat Zoom.'],['22 Jun – 3 Jul','Sharing session & workshop',''],
+            ['6 – 10 Jul','Cross Evaluation 1','Draf proposal: latar belakang, tujuan, manfaat, metode.'],['20 – 24 Jul','Cross Evaluation 2','Proposal lengkap, dicek kelengkapannya.'],['10 Agu','Delegasi 10 tim terbaik per divisi','Dikirim ke tingkat nasional.'],['17 Agu','Pendaftaran nasional ditutup','']];
+  const W=1664, cw=W/4;
+  const node=(s,i)=>`<div style="position:relative;padding:0 26px 0 0" ${i>=4?'data-step="1"':''}>
+      <div style="width:28px;height:28px;border-radius:50%;background:${i===6?'var(--gold)':'var(--blue)'};position:relative;z-index:1"></div>
+      <div class="mid ${i===6?'gold':'blue'}" style="margin-top:18px;font-size:var(--f3);font-weight:900">${s[0]}</div>
+      <div class="p" style="font-weight:700;margin-top:6px;line-height:1.15">${s[1]}</div>
+      ${s[2]?`<div class="s muted" style="margin-top:6px">${s[2]}</div>`:''}</div>`;
+  const row=(arr,off)=>`<div style="position:relative;display:grid;grid-template-columns:repeat(4,1fr)">
+      <div style="position:absolute;left:14px;right:0;top:12px;height:4px;background:var(--blue-soft)"></div>${arr.map((s,i)=>node(s,i+off)).join('')}</div>`;
+  return `${sec(4)}
+  <h1 class="t">Tahap di ITS, Mei sampai Agustus 2026</h1>
+  <div style="margin-top:56px">${row(st.slice(0,4),0)}</div>
+  <div style="margin-top:56px">${row(st.slice(4),4)}</div>
+  <div class="s muted" style="margin-top:40px">Divisi I–III mengisi cross evaluation dengan latihan soal dan pemanasan.</div>
+  ${src('Deck Sosialisasi CiGITS 2026; Instagram @cigits26; konfirmasi koordinator; jadwal resmi GEMASTIK XIX')}`;})(),
+  notes:{poin:'Tahun ini CiGITS dibuka 11 Mei. Pendaftaran internal diperpanjang sampai 21 Juni. Akhir Juni workshop, Juli dua kali cross evaluation: CE1 untuk draf proposal, CE2 untuk proposal lengkap. Tanggal 10 Agustus dipilih sepuluh tim terbaik per divisi untuk dikirim ke tingkat nasional.', transisi:'Kalau lolos ke final, pendampingannya makin intensif.'}},
+{ babak:4, theme:'light', sec:95, html:(()=>{ const B=CG.bimbingan_intensif;
+  return `${sec(4)}
+  <h1 class="t">Setelah lolos final: bimbingan intensif, 27 September – 25 Oktober</h1>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:40px">
+    ${B.tahap.map((t,i)=>`<div style="background:var(--blue-soft);border-radius:12px;padding:24px 26px" ${i?`data-step="${i}"`:''}>
+      <div class="s blue" style="font-weight:700">${t.nama}</div>
+      <div class="mid" style="font-size:var(--f3);font-weight:900;margin-top:6px">${t.tanggal.replace(/ - /,' – ').replace(/-/,'–')}</div>
+      <div class="s" style="font-weight:700;margin-top:4px">${t.mode}</div></div>`).join('')}
+  </div>
+  <div style="position:relative;height:56px;margin-top:22px;background:var(--blue);border-radius:4px;display:flex;align-items:center;justify-content:center;margin-right:40px">
+    <span class="s" style="color:#fff;font-weight:700;letter-spacing:.06em">Perbaikan terus-menerus</span>
+    <div style="position:absolute;right:-40px;top:-8px;border-left:44px solid var(--blue);border-top:36px solid transparent;border-bottom:36px solid transparent"></div></div>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:24px">
+    ${B.tahap.map((t,i)=>`<div ${i?`data-step="${i}"`:''}>${t.isi.map(x=>`<div class="s" style="margin-top:8px">· ${x}</div>`).join('')}</div>`).join('')}
+  </div>
+  ${src('Timeline Bimbingan Intensif CiGITS 2026')}`;})(),
+  notes:{poin:'Begitu finalis diumumkan akhir September, ada empat minggu bimbingan intensif. Drawing Up 1: divisi karya simulasi presentasi dengan dosen kawal, kontennya sudah harus di atas 80 persen. Bimbingan intensif bersama pembimbing, dosen kawal, dan finalis tahun lalu; HKI diurus bersama tanggal 10 Oktober. Drawing Up 2 berupa semi-camp untuk simulasi final. Minggu terakhir untuk fiksasi berkas: video profil, makalah, HKI, file presentasi, laporan akhir.', transisi:'Lalu dua minggu terakhir menuju final.'}},
+
+{ babak:4, theme:'light', sec:85, html:(()=>{ const F=CG.menuju_final;
+  return `${sec(4)}
+  <h1 class="t">Menuju final: 24 Oktober sampai 13 November</h1>
+  <div style="margin-top:36px;position:relative">
+    <div style="position:absolute;left:309px;top:18px;bottom:18px;width:4px;background:var(--blue-soft)"></div>
+    ${F.map((f,i)=>`<div style="display:grid;grid-template-columns:290px 40px 1fr;gap:0 24px;align-items:start;min-height:94px" ${i>=3?`data-step="${i>=5?2:1}"`:''}>
+      <div class="p" style="text-align:right;font-weight:700;color:${i===2||i===6?'var(--gold)':'var(--blue)'}">${f.tanggal}</div>
+      <div style="width:24px;height:24px;border-radius:50%;margin-top:8px;margin-left:6px;position:relative;z-index:1;background:${i===2||i===6?'var(--gold)':'var(--blue)'}"></div>
+      <div><div class="p" style="font-weight:700;line-height:1.15">${f.kegiatan}</div><div class="s muted" style="margin-top:2px">${f.isi}</div></div></div>`).join('')}
+  </div>
+  ${src('Notulensi rapat CiGITS 2026; jadwal resmi GEMASTIK XIX')}`;})(),
+  notes:{poin:'Sabtu 24 Oktober ada Drawing Up 3, simulasi final: video presentasi sudah 90 sampai 100 persen, dosen kawal jadi juri, sepuluh menit video lalu dua puluh menit tanya jawab. Submission final 26 sampai 30 Oktober. Kamis 29 Oktober finalisasi berkas, pelepasan kontingen oleh Rektor, lalu sarasehan bersama juri nasional (Pak Husni, Pak Soni, Pak Edo). Senin 9 November simulasi tanya jawab untuk divisi karya, dan tim divisi I sampai III berangkat ke BINUS. Final 10 sampai 13 November.', transisi:'Bagian terakhir: tips untuk 2027.'}},
+/* ===================== 5 · TIPS DAN TRIK GEMASTIK 2027 ===================== */
+babIntro(5,'2026-gemastik-1.jpg','center 30%','Persiapan GEMASTIK 2027 dimulai dari sekarang','Bagian terakhir: tips dan trik untuk GEMASTIK 2027. Mulai dari memilih divisi, mencari ide, sampai menyusun jadwal persiapan.','Pertama, divisi mana yang cocok untuk kalian?'),
+{ babak:5, theme:'light', sec:80, html:(()=>{
+  const m=[['Sensor & instrumentasi medis','IX · Piranti Cerdas, Sistem Benam & IoT'],['Sinyal & citra medis','III · Penambangan Data · VII · KTI'],['Layanan pasien & alur rumah sakit','IV · Desain UX · VI · Kota Cerdas'],['Sistem informasi klinis','VIII · Pengembangan Perangkat Lunak'],['Alat kesehatan murah & siap pakai','XI · Pengembangan Bisnis TIK']];
+  return `${sec(5)}
+  <h1 class="t">Materi kuliah Biomedik cocok untuk divisi apa saja?</h1>
+  <div class="map" style="margin-top:40px">${m.map((r,i)=>`<div class="row" ${i?`data-step="${i}"`:''}><div class="p" style="font-weight:700;text-align:right">${r[0]}</div><div class="line"></div><div class="p blue" style="font-weight:700">${r[1]}</div></div>`).join('')}</div>
+  <div class="s" data-step="5" style="margin-top:28px;max-width:1560px">Kalian punya akses langsung ke <b>rumah sakit, puskesmas, dan pasien</b>. Karya IoT juga boleh berasal dari tugas akhir.</div>
+  ${src('Panduan GEMASTIK 2026 (lingkup Divisi IX menyebut "dunia kesehatan dan well-being"; karya boleh dari tugas akhir). Pemetaan: saran pembicara')}`;})(),
+  notes:{poin:'Ini pemetaan versi saya, bukan aturan resmi. Sensor dan instrumentasi ke IoT. Sinyal dan citra medis ke Penambangan Data dan KTI. Layanan pasien ke UX dan Kota Cerdas. Sistem informasi klinis ke Perangkat Lunak. Alat murah ke Bisnis TIK. Kelebihan kalian: gampang ketemu pengguna.', transisi:'Setelah tahu divisinya, cari idenya.'}},
+
+{ babak:5, theme:'light', sec:75, html:(()=>{ const M=D.motivasi_berkarya;
+  return `${sec(5)}
+  <h1 class="t">Ide yang kuat berangkat dari masalah sehari-hari. Cari dengan PEKA.</h1>
+  <div class="cols" style="grid-template-columns:1fr 1fr;gap:34px 70px;margin-top:46px">
+    ${M.peka.map((x,i)=>`<div ${i?`data-step="${i}"`:''} style="display:grid;grid-template-columns:120px 1fr;gap:20px;align-items:start;padding-top:18px;border-top:2px solid var(--paper-2)"><div class="big blue" style="font-size:var(--f2)">${x[0][0]}</div><div><div class="p" style="font-weight:700">${x[0]}</div><div class="p muted" style="margin-top:6px;line-height:1.25">${x[1]}</div></div></div>`).join('')}
+  </div>
+  ${src(`${M.pembicara}, “${M.judul}”, ${M.acara}`)}`;})(),
+  notes:{poin:'Ini dari materi Pak Nisfu Asrul Sani di workshop CiGITS tahun lalu. Jangan tunggu ilham. Cari masalah dengan PEKA: Pengamatan, apa yang bikin kesal atau ribet. Empati, dengarkan keluhan orang lain. Konteks, cocokkan dengan isu dan divisi GEMASTIK. Analisis, lihat karya juara sebelumnya dan cari celahnya. Untuk kalian, tempat pengamatan paling dekat: lab, praktikum, rumah sakit.', transisi:'Setelah dapat masalah, olah jadi gagasan.'}},
+
+{ babak:5, theme:'light', sec:65, html:(()=>{ const T=D.motivasi_berkarya.tabel_gagasan;
+  return `${sec(5)}
+  <h1 class="t">Dari masalah ke gagasan: isi lima kolom ini</h1>
+  <table class="rekap" style="margin-top:50px"><tr>${T.kolom.map(k=>`<th>${k}</th>`).join('')}</tr>
+    <tr>${T.contoh.map(k=>`<td class="p" style="font-size:var(--f3);height:150px">${k}</td>`).join('')}</tr>
+    <tr data-step="1">${T.kolom.map(()=>`<td class="p" style="height:150px;color:var(--muted);font-style:italic">ide kalian …</td>`).join('')}</tr></table>
+  <div class="s muted" style="margin-top:20px">Contoh dari materi workshop. Gunakan teknik ${T.teknik}.</div>
+  ${src(`${D.motivasi_berkarya.pembicara}, “${D.motivasi_berkarya.judul}”, ${D.motivasi_berkarya.acara}`)}`;})(),
+  notes:{poin:'Masalah yang sudah ketemu, tulis dalam lima kolom: masalahnya apa, akar penyebabnya apa, siapa yang terdampak, solusi teknologinya apa, dan masuk divisi mana. Contoh dari materi workshop: sulit cari parkir, solusinya aplikasi dan sensor IoT. Coba bayangkan baris kedua diisi masalah dari rumah sakit.', transisi:'Lalu uji idenya.'}},
+
+{ babak:5, theme:'light', sec:85, html:(()=>{ const M=D.motivasi_berkarya;
+  return `${sec(5)}
+  <h1 class="t">Uji ide dengan RUBIK, lalu jawab tiga pertanyaan</h1>
+  <div class="cols" style="grid-template-columns:1.1fr 1fr;gap:80px;margin-top:40px">
+    <div>${M.rubik.map(r=>`<div style="display:grid;grid-template-columns:80px 1fr;gap:16px;align-items:start;margin-bottom:16px"><div class="mid gold" style="line-height:.95">${r[0]}</div><div><div class="p" style="font-weight:700;line-height:1.1">${r[1]}</div><div class="s muted">${r[2]}</div></div></div>`).join('')}
+      <div class="s" style="margin-top:6px"><b>Skor 1–5 per aspek, total maks. 25.</b> 21–25 siap dikembangkan · 16–20 masih bisa dipertajam · di bawah 16 perlu perbaikan.</div></div>
+    <div data-step="1"><div class="k" style="color:var(--ink)">Uji justifikasi</div>
+      ${M.justifikasi.map((j,i)=>`<div style="margin-top:22px"><div class="p" style="font-weight:700">${i+1}. ${j[0]}</div><div class="s muted" style="margin-top:4px">${j[1]}</div></div>`).join('')}</div>
+  </div>
+  ${src(`${M.pembicara}, “${M.judul}”, ${M.acara}`)}`;})(),
+  notes:{poin:'Setelah ada ide, nilai sendiri dengan RUBIK: Riil, Unik, Berdampak, Inovatif, Kompleks. Skor satu sampai lima tiap aspek. Kalau totalnya di atas dua puluh, ide siap dikembangkan. Lalu jawab tiga pertanyaan yang pasti ditanya juri: kenapa ide ini harus ada, kenapa pakai teknologi itu, dan kenapa selama ini belum ada.', transisi:'Terakhir, strategi menuju podium.'}},
+
+{ babak:5, theme:'light', sec:75, html:(()=>{ const M=D.motivasi_berkarya;
+  return `${sec(5)}
+  <h1 class="t">Lima strategi menuju podium</h1>
+  <div style="margin-top:40px">${M.strategi_podium.map((x,i)=>`<div ${i?`data-step="${i}"`:''} style="display:grid;grid-template-columns:90px 480px 1fr;gap:20px;align-items:center;min-height:118px;border-top:2px solid var(--paper-2)"><div class="mid gold">${i+1}</div><div class="p" style="font-weight:700">${x[0]}</div><div class="p muted" style="line-height:1.25">${x[1]}</div></div>`).join('')}</div>
+  ${src(`${M.pembicara}, “${M.judul}”, ${M.acara}`)}`;})(),
+  notes:{poin:'Lima strategi dari materi workshop. Pahami medan perang: baca panduan sampai detail. Bentuk tim yang saling melengkapi. Mulai dari prototipe kecil, jangan tunggu sempurna. Latih presentasi, karena pitching sering jadi pembeda. Dan manfaatkan ekosistem: dosen pembimbing, alumni, dan CiGITS.', transisi:'Kapan semua ini dikerjakan? Ini perkiraan jadwalnya.'}},
+
+{ babak:5, theme:'light', sec:80, html:(()=>{
+  const mo=['Des','Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov'];
+  const rows=[['Cari masalah: ngobrol dengan pasien, perawat, dokter',0,3,'kalian'],['Bentuk tim, pilih divisi, cari pembimbing',1,3.5,'kalian'],['Riset dan prototipe awal (boleh dari TA)',3,7,'kalian'],['Daftar CiGITS, sosialisasi, workshop',5.5,7.1,'cigits'],['Cross evaluation 1 & 2, seleksi internal',7.1,8.35,'cigits'],['Pendaftaran & penyisihan nasional',7.85,9.1,'nasional'],['Karya 100%, HKI, makalah, video final',9,10.8,'kalian'],['Final GEMASTIK 2027',11.3,11.75,'nasional']];
+  return `${kick('5 · Tips dan trik GEMASTIK 2027 · Desember 2026 sampai November 2027')}
+  <h1 class="t">Perkiraan jadwal persiapan GEMASTIK 2027</h1>
+  <div class="gantt" style="margin-top:38px">
+    <div class="row" style="height:40px"><div></div><div class="months">${mo.map(m=>`<div>${m}</div>`).join('')}</div></div>
+    ${rows.map(r=>`<div class="row"><div class="lab">${r[0]}</div><div class="lane"><div class="seg ${r[3]} growx" style="left:${r[1]/12*100}%;width:${(r[2]-r[1])/12*100}%"></div></div></div>`).join('')}
+  </div>
+  <div class="s" style="margin-top:22px;display:flex;gap:38px;flex-wrap:wrap"><span><span class="m" style="background:var(--blue);border-radius:3px"></span> kalian</span><span><span class="m emas" style="border-radius:3px"></span> CiGITS</span><span><span class="m" style="background:var(--ink);border-radius:3px"></span> nasional</span><span class="muted"><b>Perkiraan</b> dari pola 2026. Jadwal resmi 2027 belum terbit.</span></div>
+  ${src('jadwal resmi GEMASTIK XIX 2026 dan Deck Sosialisasi CiGITS 2026 sebagai pola')}`;})(),
+  notes:{poin:'Ini perkiraan, karena jadwal 2027 belum keluar. Kalau polanya sama, CiGITS buka pendaftaran internal pertengahan Mei, cross evaluation di Juli, pendaftaran nasional akhir Juli sampai Agustus, final November. Jadi Desember sampai Februari waktu yang pas untuk cari masalah dan bentuk tim.', transisi:'Kembali ke piala tadi.'}},
+
+{ babak:5, theme:'black', sec:30, hud:false, html: photo('2022-piala-penyerahan.jpg',{pos:'center 32%', shade:'bottom'}) + `
+  <div class="over"><h1 class="t" style="max-width:1400px">Tahun depan, siapa yang ikut membawanya pulang?</h1></div>`,
+  notes:{poin:'Ini piala yang tadi kita lihat di awal. Tahun depan bisa kembali ke ITS, dan bisa saja yang membawanya pulang tim dari Biomedik. Beri jeda sebentar.', transisi:'Terima kasih.'}},
+
+{ babak:5, theme:'black', sec:30, hud:false, html:`
+  <img class="ph" src="assets/2026-pelepasan-siluet-2.jpg" style="object-position:center 45%;filter:grayscale(.3) contrast(1.15) brightness(.8)" alt="">
+  <div class="shade" style="background:linear-gradient(90deg,rgba(1,26,64,.94) 0%,rgba(1,26,64,.8) 45%,rgba(1,26,64,.25) 80%)"></div>
+  <div class="credit">${credit('2026-pelepasan-siluet-2.jpg')} · Pelepasan Kontingen GEMASTIK XIX</div>
+  <div style="position:relative;margin-top:130px;max-width:1250px">
+    ${kick(CG.apa.slogan)}
+    <div class="big" style="margin-top:34px">Tahun depan,<br>giliran kalian<br>menulis sejarah.</div>
+    <div class="p" style="margin-top:50px">Terima kasih · <b class="gold">rosyadi@its.ac.id</b></div>
+    <div class="s muted" style="margin-top:8px">Fuad Dary Rosyadi · Koordinator CiGITS 2026 · Instagram @cigits26</div>
+  </div>`,
+  notes:{poin:'Terima kasih. Tahun depan giliran kalian. Silakan kalau ada pertanyaan.', transisi:'(Sesi tanya jawab.)'}},
+
+
+
+
+
+
+
+
+
+
+];
+
+/* =====================================================================
+   ENGINE
+   ===================================================================== */
+const N = SLIDES.length;
+const qs = new URLSearchParams(location.search);
+const STATIC = qs.has('static');      // untuk screenshot: semua langkah tampil, tanpa animasi
+const PRESENTER = qs.has('presenter');
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const tmp = document.createElement('div');
+const STEPS = SLIDES.map(s => { tmp.innerHTML = s.html; let m = 0; tmp.querySelectorAll('[data-step],[data-stepc]').forEach(e => m = Math.max(m, +(e.dataset.step || e.dataset.stepc))); return m; });
+const CUM = SLIDES.map((_, i) => SLIDES.slice(0, i).reduce((a, x) => a + x.sec, 0));  // detik target saat slide i dimulai
+
+function buildSlide(i){
+  const s = SLIDES[i], el = document.createElement('section');
+  el.className = 'slide ' + (s.theme || 'light');
+  el.innerHTML = s.html;
+  return el;
+}
+function applyStep(el, step){
+  el.querySelectorAll('[data-step]').forEach(e => e.classList.toggle('on', +e.dataset.step <= step));
+  el.querySelectorAll('[data-stepc]').forEach(e => e.classList.toggle('on', +e.dataset.stepc <= step));
+}
+function runCounts(scope, onlyVisible=true){
+  scope.querySelectorAll('[data-count]').forEach(e => {
+    const host = e.closest('[data-step]');
+    if (onlyVisible && host && !host.classList.contains('on')) return;
+    if (e.dataset.done) return; e.dataset.done = 1;
+    const to = +e.dataset.count, dec = +e.dataset.dec || 0;
+    if (REDUCED || STATIC) { e.textContent = fmt(to, dec); return; }
+    const t0 = performance.now(), dur = 1300;
+    const tick = t => { const p = Math.min(1, (t - t0) / dur), v = to * (1 - Math.pow(1 - p, 3)); e.textContent = fmt(v, dec); if (p < 1) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  });
+}
+function prepDraw(el){ el.querySelectorAll('.draw').forEach(p => { try { p.style.setProperty('--l', Math.ceil(p.getTotalLength())); } catch(e){} }); }
+
+/* ---------- komunikasi antar-jendela (presenter) ---------- */
+const chan = ('BroadcastChannel' in window) ? new BroadcastChannel('gemastik-deck-2026') : null;
+let other = null;  // jendela pasangan (presenter <-> utama)
+function send(msg){ try { chan && chan.postMessage(msg); } catch(e){} try { const w = PRESENTER ? window.opener : other; w && !w.closed && w.postMessage(msg, '*'); } catch(e){} }
+
+/* ---------- navigasi bersama ---------- */
+let cur = 0, step = 0;
+function nextState(i, s){ if (s < STEPS[i]) return [i, s+1]; if (i < N-1) return [i+1, 0]; return [i, s]; }
+function prevState(i, s){ if (s > 0) return [i, s-1]; if (i > 0) return [i-1, STEPS[i-1]]; return [i, s]; }
+let jumpBuf = '';
+function keyHandler(e, go){
+  const k = e.key;
+  if (/^[0-9]$/.test(k)) { jumpBuf += k; showJump(); return; }
+  if (k === 'Enter' && jumpBuf) { const n = Math.min(N, Math.max(1, +jumpBuf)); jumpBuf=''; showJump(); go(n-1, 0); return; }
+  if (k === 'Escape') { jumpBuf=''; showJump(); return; }
+  if (['ArrowRight','ArrowDown',' ','PageDown','Enter'].includes(k)) { e.preventDefault(); go(...nextState(cur, step)); }
+  else if (['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(k)) { e.preventDefault(); go(...prevState(cur, step)); }
+  else if (k === 'Home') go(0, 0);
+  else if (k === 'End') go(N-1, STEPS[N-1]);
+  else return false;
+  return true;
+}
+function showJump(){ const j = document.getElementById('jump'); if (!j) return; j.style.display = jumpBuf ? 'block' : 'none'; j.textContent = 'Ke slide ' + jumpBuf; }
+const notesHTML = i => { const s = SLIDES[i]; return `<h4>Slide ${i+1} · ${s.babak}. ${BABAK[s.babak]} · ±${s.sec} detik</h4><div>${s.notes.poin}</div><h4>Transisi</h4><div>${s.notes.transisi}</div>`; };
+
+/* ---------- MODE UTAMA ---------- */
+function initMain(){
+  const stage = document.getElementById('stage'), wrap = document.getElementById('slides');
+  const els = SLIDES.map((s, i) => { const el = buildSlide(i); if (STATIC) el.classList.add('static'); wrap.appendChild(el); return el; });
+  els.forEach(prepDraw);
+  const fit = () => { const sc = Math.min(innerWidth / 1920, innerHeight / 1080); stage.style.transform = `scale(${sc})`; };
+  addEventListener('resize', fit); fit();
+
+  function render(i, s, fromRemote){
+    const changed = i !== cur || !els[i].classList.contains('active');
+    els.forEach((el, k) => el.classList.toggle('active', k === i));
+    if (changed) { els[i].querySelectorAll('[data-done]').forEach(e => delete e.dataset.done); }
+    cur = i; step = STATIC ? STEPS[i] : s;
+    applyStep(els[i], step); runCounts(els[i]);
+    const sl = SLIDES[i];
+    stage.classList.toggle('on-dark', sl.theme === 'dark' || sl.theme === 'black');
+    stage.classList.toggle('hud-off', sl.hud === false);
+    /* label babak di footer sengaja dikosongkan */
+    document.getElementById('hud-num').textContent = `${i+1} / ${N}`;
+    document.querySelector('#hud .bar').style.width = ((i + 1) / N * 100) + '%';
+    document.getElementById('notes').innerHTML = notesHTML(i);
+    history.replaceState(null, '', location.pathname + location.search + '#' + (i+1));
+    if (!fromRemote) send({type:'state', i, s:step});
+  }
+  window.goTo = (i, s=0) => render(i, s, false);
+
+  addEventListener('keydown', e => {
+    if (e.key === 'f' || e.key === 'F') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(()=>{}); return; }
+    if (e.key === 'n' || e.key === 'N') { document.getElementById('notes').classList.toggle('show'); return; }
+    if (e.key === 'p' || e.key === 'P') { other = window.open(location.pathname + '?presenter#' + (cur+1), 'gemastik-presenter', 'width=1400,height=860'); return; }
+    keyHandler(e, (i, s) => render(i, s, false));
+  });
+  document.getElementById('viewport').addEventListener('click', e => { if (e.button === 0) render(...nextState(cur, step), false); });
+  addEventListener('hashchange', () => { const n = parseInt(location.hash.slice(1)); if (n && n-1 !== cur) render(Math.min(N, n) - 1, 0, false); });
+  const onMsg = m => { if (!m || typeof m !== 'object') return;
+    if (m.type === 'state' && (m.i !== cur || m.s !== step)) render(m.i, m.s, true);
+    if (m.type === 'hello') send({type:'state', i:cur, s:step}); };
+  chan && (chan.onmessage = e => onMsg(e.data));
+  addEventListener('message', e => onMsg(e.data));
+
+  const h = parseInt(location.hash.slice(1));
+  render(h ? Math.min(N, Math.max(1, h)) - 1 : 0, 0, true);
+}
+
+/* ---------- MODE PRESENTER ---------- */
+function initPresenter(){
+  document.body.className = 'presenter';
+  document.body.innerHTML = `<div id="pres">
+    <div class="top"><div><span class="lbl">Berjalan</span><span id="el">00:00</span></div><div><span class="lbl">Sisa dari 40 menit</span><span id="rem">40:00</span></div><div><span class="lbl">Target di slide ini</span><span id="plan">00:00</span></div><div><span class="lbl">Jam</span><span id="clock"></span></div><div><span class="lbl">Slide</span><span id="pn"></span></div><div style="margin-left:auto;font:500 15px var(--text);color:#9A927F">←/→ navigasi · R reset timer · angka+Enter loncat</div></div>
+    <div><div class="lab2">Sekarang</div><div class="mini" id="cur"></div></div>
+    <div style="display:grid;grid-template-rows:auto 1fr;gap:14px;min-height:0"><div><div class="lab2">Berikutnya</div><div class="mini" id="nxt"></div></div><div class="notes" id="pnotes"></div></div>
+  </div><div id="jump"></div>`;
+  let t0 = Date.now();
+  const mm = s => { const a = Math.abs(Math.round(s)); return (s < 0 ? '-' : '') + String(Math.floor(a/60)).padStart(2,'0') + ':' + String(a%60).padStart(2,'0'); };
+  function mini(host, i, s){
+    host.innerHTML = ''; if (i == null) { host.style.height = '0px'; return; }
+    const w = host.clientWidth; host.style.height = (w * 9/16) + 'px';
+    const ms = document.createElement('div'); ms.className = 'ms'; ms.style.transform = `scale(${w/1920})`;
+    const el = buildSlide(i); el.classList.add('active','static'); applyStep(el, s); runCounts(el, false);
+    ms.appendChild(el); host.appendChild(ms);
+  }
+  function render(i, s, fromRemote){
+    cur = i; step = s;
+    mini(document.getElementById('cur'), i, s);
+    const [ni, ns] = nextState(i, s);
+    mini(document.getElementById('nxt'), (ni === i && ns === s) ? null : ni, ns);
+    document.getElementById('pnotes').innerHTML = notesHTML(i) + (STEPS[i] ? `<h4>Langkah</h4><div>${s} / ${STEPS[i]}</div>` : '');
+    document.getElementById('pn').textContent = `${i+1} / ${N}`;
+    document.getElementById('plan').textContent = mm(CUM[i]);
+    if (!fromRemote) send({type:'state', i, s});
+  }
+  setInterval(() => {
+    const el = (Date.now() - t0) / 1000, rem = 2400 - el;
+    document.getElementById('el').textContent = mm(el);
+    const r = document.getElementById('rem'); r.textContent = rem >= 0 ? mm(rem) : '+' + mm(-rem) + ' lewat'; r.className = rem < 0 ? 'late' : '';
+    const p = document.getElementById('plan'); p.className = el > CUM[cur] + SLIDES[cur].sec + 30 ? 'late' : '';
+    document.getElementById('clock').textContent = new Date().toLocaleTimeString('id-ID', {hour:'2-digit', minute:'2-digit'});
+  }, 500);
+  addEventListener('keydown', e => { if (e.key === 'r' || e.key === 'R') { t0 = Date.now(); return; } keyHandler(e, (i, s) => render(i, s, false)); });
+  addEventListener('resize', () => render(cur, step, true));
+  const onMsg = m => { if (m && m.type === 'state' && (m.i !== cur || m.s !== step)) render(m.i, m.s, true); };
+  chan && (chan.onmessage = e => onMsg(e.data));
+  addEventListener('message', e => onMsg(e.data));
+  const h = parseInt(location.hash.slice(1));
+  render(h ? h - 1 : 0, 0, true);
+  send({type:'hello'});
+}
+
+PRESENTER ? initPresenter() : initMain();
+</script>
+</body>
+</html>

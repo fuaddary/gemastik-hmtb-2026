@@ -1,0 +1,122 @@
+{
+  "aturan": "Hanya foto dari situs resmi kampus/kementerian; tampilkan kredit kecil di slide.",
+  "foto": [
+    {
+      "file": "2026-gemastik-1.jpg",
+      "ukuran": "1280x853",
+      "url_asal": "https://www.its.ac.id/news/wp-content/uploads/sites/2/2026/11/gemastik-1.jpeg",
+      "halaman_sumber": "(diberikan pengguna; ITS News Nov 2026)",
+      "keterangan": "(perlu dicek isinya)",
+      "kredit": "Foto: Humas ITS",
+      "isi_foto": "Kontingen ITS di panggung GEMASTIK XIX, BINUS (dilihat dari isi foto)"
+    },
+    {
+      "file": "2026-gemastik-3.jpg",
+      "ukuran": "1280x853",
+      "url_asal": "https://www.its.ac.id/news/wp-content/uploads/sites/2/2026/11/gemastik-3.jpeg",
+      "halaman_sumber": "(diberikan pengguna; ITS News Nov 2026)",
+      "keterangan": "(perlu dicek isinya)",
+      "kredit": "Foto: Humas ITS",
+      "isi_foto": "Tim Para Pencari Berkah (Teknik Biomedik) di depan layar 'Divisi IX - Juara I Medali Emas - Para Pencari Berkah' (TERKONFIRMASI dari isi layar + poster)"
+    },
+    {
+      "file": "2025-iot-sapu-bersih.jpg",
+      "ukuran": "1600x899",
+      "url_asal": "https://www.its.ac.id/news/wp-content/uploads/sites/2/2025/11/Ketiga-tim-ITS-yang-berhasil-menyapu-bersih-medali-juara-pada-Divisi-9-Piranti-Cerdas-Sistem-Benam-Internet-of-Things-IoT-di-Gemastik-XVIII-2025.jpg",
+      "halaman_sumber": "https://www.its.ac.id/news/sabet-sembilan-gelar-juara-its-sukses-mendominasi-gemastik-2025/",
+      "keterangan": "Tiga tim ITS sapu bersih Divisi IoT GEMASTIK XVIII 2025",
+      "kredit": "Foto: Humas ITS",
+      "isi_foto": "Layar podium Divisi IX 2025: SAS TB Sense, YONO, Masuk Surga"
+    },
+    {
+      "file": "2025-safe-yono.jpg",
+      "ukuran": "1600x900",
+      "url_asal": "https://www.its.ac.id/news/wp-content/uploads/sites/2/2025/12/SAFE-rompi-pintar-untuk-lansia-karya-inovatif-tim-mahasiswa-Departemen-Teknik-Biomedik-ITS-saat-dipamerkan-di-Tennovex-ITS-2025.jpeg",
+      "halaman_sumber": "https://www.its.ac.id/news/safe-rompi-pintar-rancangan-mahasiswa-its-untuk-lansia/",
+      "keterangan": "SAFE, rompi pintar lansia (tim YONO, Teknik Biomedik)",
+      "kredit": "Foto: Humas ITS"
+    },
+    {
+      "file": "2024-wecan.jpg",
+      "ukuran": "1280x654",
+      "url_asal": "https://www.its.ac.id/news/wp-content/uploads/sites/2/2024/10/WhatsApp-Image-2024-10-16-at-14.31.44.jpeg",
+      "halaman_sumber": "https://kemdiktisaintek.go.id/news/article/mahasiswa-its-kembangkan-aplikasi-deteksi-tanda-vital-non-kontak",
+      "keterangan": "Tim We CAN (Teknik Biomedik) juara 1 KTI GEMASTIK XVII 2024",
+      "kredit": "Foto: Humas ITS",
+      "isi_foto": "Tangkapan layar GUI VisMoIR (citra termal wajah)"
+    },
+    {
+      "file": "2023-slumber-tbiomedik.jpg",
+      "ukuran": "1024x1280",
+      "url_asal": "https://www.its.ac.id/tbiomedik/wp-content/uploads/sites/29/2023/09/Juara-2-Gemastik-XVI.jpg",
+      "halaman_sumber": "https://www.its.ac.id/tbiomedik/?p=10496",
+      "keterangan": "Mahasiswa Teknik Biomedik juara 2 IoT GEMASTIK 2023",
+      "kredit": "Foto: Departemen Teknik Biomedik ITS",
+      "isi_foto": "Poster ucapan HIMA/departemen: Juara II Divisi IX, Tim Slumber Squad (format potret)"
+    },
+    {
+      "file": "2023-juara-umum-2.jpg",
+      "ukuran": "1600x1067",
+      "url_asal": "https://www.its.ac.id/news/wp-content/uploads/sites/2/2023/09/WhatsApp-Image-2023-09-16-at-11.42.13-AM.jpeg",
+      "halaman_sumber": "https://kemdiktisaintek.go.id/kabar-dikti/tiga-kali-berturut-turut-its-raih-juara-umum-gemastik-2023/",
+      "keterangan": "(penyerahan piala bergilir / foto kontingen 2023)",
+      "kredit": "Foto: Humas ITS",
+      "isi_foto": "Tim ITS memegang plakat 'Juara Umum GEMASTIK XVI'"
+    },
+    {
+      "file": "2022-piala-penyerahan.jpg",
+      "ukuran": "1278x719",
+      "url_asal": "https://www.its.ac.id/news/wp-content/uploads/sites/2/2022/11/WhatsApp-Image-2022-11-24-at-20.44.37.jpeg",
+      "halaman_sumber": "https://www.its.ac.id/news/tak-tergoyahkan-its-pertahankan-juara-umum-gemastik-xv/",
+      "keterangan": "Penyerahan piala Samakbya Padhesa Widya kepada ITS, Juara Umum GEMASTIK XV 2022",
+      "kredit": "Foto: Humas ITS",
+      "isi_foto": "PIALA diangkat: penyerahan piala kepada ITS, Juara Umum GEMASTIK XV 2022"
+    },
+    {
+      "file": "2026-pelepasan-siluet.jpg",
+      "url_asal": "Dokumentasi CiGITS 2026",
+      "halaman_sumber": "Dokumentasi CiGITS 2026",
+      "keterangan": "Siluet peserta di Pelepasan Kontingen GEMASTIK XIX, 29 Okt 2026, Hall Lt. 11 Tower 2 ITS",
+      "kredit": "Foto: CiGITS 2026"
+    },
+    {
+      "file": "2026-pelepasan-kontingen.jpg",
+      "url_asal": "Dokumentasi CiGITS 2026",
+      "halaman_sumber": "Dokumentasi CiGITS 2026",
+      "keterangan": "Foto bersama Pelepasan Kontingen GEMASTIK XIX, 29 Okt 2026",
+      "kredit": "Foto: CiGITS 2026"
+    },
+    {
+      "file": "biomedik-dosen-mahasiswa.jpg",
+      "url_asal": null,
+      "halaman_sumber": "Dokumentasi CiGITS 2026",
+      "keterangan": "Nada Fitrieyatul Hikmah (kiri) dan Muhammad Adib Syamlan (kedua dari kiri), dosen Teknik Biomedik, bersama mahasiswa",
+      "kredit": "Foto: CiGITS 2026"
+    },
+    {
+      "file": "2026-pelepasan-siluet-2.jpg",
+      "url_asal": "Dokumentasi CiGITS 2026",
+      "halaman_sumber": "Dokumentasi CiGITS 2026",
+      "keterangan": "Siluet peserta, Pelepasan Kontingen GEMASTIK XIX, 29 Okt 2026",
+      "kredit": "Foto: CiGITS 2026"
+    },
+    {
+      "file": "jadwal-panduan-2026.jpg",
+      "url_asal": null,
+      "keterangan": "Tangkapan layar tabel Timeline Gemastik XIX/2026, Panduan GEMASTIK 2026 Bab II.H",
+      "kredit": "Sumber: Panduan GEMASTIK 2026"
+    },
+    {
+      "file": "2025-tim-juara.jpg",
+      "url_asal": "https://www.its.ac.id/news/wp-content/uploads/sites/2/2025/11/Tim-tim-ITS-yang-berhasil-menjuarai-Gemastik-XVII-2025-pada-acara-penutupan-yang-bertempat-di-Telkom-University-Bandung.jpg",
+      "halaman_sumber": "https://www.its.ac.id/news/sabet-sembilan-gelar-juara-its-sukses-mendominasi-gemastik-2025/",
+      "keterangan": "Tim-tim ITS peraih gelar GEMASTIK XVIII 2025, Telkom University",
+      "kredit": "Foto: Humas ITS"
+    }
+  ],
+  "maskot": {
+    "folder": "assets/maskot/",
+    "kredit": "Maskot: CiGITS 2026",
+    "sumber": "Deck Sosialisasi CiGITS 2026"
+  }
+}
